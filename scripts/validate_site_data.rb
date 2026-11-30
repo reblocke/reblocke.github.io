@@ -291,7 +291,7 @@ errors << "work section keys must be unique" unless section_keys.uniq.length == 
 
 items = Array(work["items"])
 repositories = Array(work["repositories"])
-item_types = %w[journal-article conference-paper preprint commentary letter abstract protocol dataset software educational-resource]
+item_types = %w[journal-article conference-paper preprint commentary letter abstract poster protocol dataset software educational-resource]
 items.each do |item|
   errors << "#{item['id']} has unknown work type #{item['type']}" unless item_types.include?(item["type"])
   errors << "#{item['id']} url must be HTTPS" if item["url"] && !valid_https_url?(item["url"])
@@ -356,9 +356,9 @@ end
 
 items.reject { |item| item["type"] == "abstract" }.each do |item|
   %w[title authors venue].each do |field|
-    errors << "#{item['id']} non-abstract publication missing #{field}" unless nonempty_string?(item[field])
+    errors << "#{item['id']} non-abstract work item missing #{field}" unless nonempty_string?(item[field])
   end
-  errors << "#{item['id']} non-abstract publication missing year" unless item["year"].is_a?(Integer)
+  errors << "#{item['id']} non-abstract work item missing year" unless item["year"].is_a?(Integer)
 end
 
 topics = Array(work["topics"])

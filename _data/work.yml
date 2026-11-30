@@ -791,6 +791,17 @@ items:
     selected: {homepage: false, work: true, cv: true}
     order: 290
     status: "Accepted for presentation; in-person meeting cancelled"
+  - id: "poster:acp-utah:2018:pneumocystis-hypercalcemia"
+    type: "poster"
+    title: "Pneumocystis Jirovecii Pneumonia in a patient with Hypercalcemia"
+    authors: "Locke B"
+    venue: "Utah ACP Annual Meeting"
+    year: 2018
+    location: "Salt Lake City, UT"
+    url: "https://www.acponline.org/sites/default/files/images/about_acp/chapters/ut/2018_postersall.pdf#page=8"
+    section: "teaching-resources"
+    selected: {homepage: false, work: false, cv: true}
+    order: 300
 
 repositories:
   - {id: "repo:reblocke/single_vent_sim", repository: "reblocke/single_vent_sim", title: "Parallel Circulation Oxygen Explorer", section: "software-and-repositories", artifact_type: "research software", analysis_language: "Python", related_id: "software:reblocke/single_vent_sim", display_with: "software:reblocke/single_vent_sim", license: "MIT", selected_work: true, order: 540, live_url: "https://reblocke.github.io/single_vent_sim/", live_label: "Live tool", data_availability: "Educational simulations only; not clinically validated."}
