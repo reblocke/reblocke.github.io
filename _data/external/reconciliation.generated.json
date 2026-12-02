@@ -89,129 +89,368 @@
       "pmid": null,
       "url": null,
       "last_modified": 1726622724795
-    },
-    {
-      "put_code": 176595730,
-      "title": "Use of High-Dose Hydroxocobalamin for Septic Shock",
-      "type": "journal-article",
-      "year": 2025,
-      "doi": "10.1016/j.chest.2025.01.016",
-      "pmid": null,
-      "url": "https://doi.org/10.1016/j.chest.2025.01.016",
-      "last_modified": 1751969060718
-    },
-    {
-      "put_code": 203326217,
-      "title": "Entropy removal of clinical features.",
-      "type": "journal-article",
-      "year": 2025,
-      "doi": "10.1038/s41598-025-29069-0",
-      "pmid": "41276591",
-      "url": "https://europepmc.org/articles/PMC12749281",
-      "last_modified": 1769134978695
-    },
-    {
-      "put_code": 141379455,
-      "title": "What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?",
-      "type": "conference-abstract",
-      "year": 2023,
-      "doi": "10.1093/sleep/zsad077.0930",
-      "pmid": null,
-      "url": "https://doi.org/10.1093/sleep/zsad077.0930",
-      "last_modified": 1726589877784
-    },
-    {
-      "put_code": 149644063,
-      "title": "The Verity of a Unifying Diagnosis",
-      "type": "journal-article",
-      "year": 2023,
-      "doi": "10.1177/0272989x231192521",
-      "pmid": null,
-      "url": "http://dx.doi.org/10.1177/0272989x231192521",
-      "last_modified": 1703956814960
-    },
-    {
-      "put_code": 203326255,
-      "title": "Seeing the random forest for the Zzz's: machine learning's new role in sleep science.",
-      "type": "journal-article",
-      "year": 2025,
-      "doi": "10.5664/jcsm.11674",
-      "pmid": "40094162",
-      "url": "https://doi.org/10.5664/jcsm.11674",
-      "last_modified": 1769135069751
     }
   ],
   "missing_canonical_fields": [
     {
-      "id": "doi:10.1007/s00408-023-00657-z",
-      "doi": "10.1007/s00408-023-00657-z",
+      "id": "abstract:chest:2024:icu-virtual-reality",
+      "doi": "10.1016/j.chest.2024.06.149",
       "source": "Crossref",
       "fields": [
         {
           "field": "authors",
-          "source": "Locke, Brian W.; Sellman, Jeffrey; McFarland, Jonathan; Uribe, Francisco; Workman, Kimberly; Sundar, Krishna M."
+          "source": "LOCKE, BRIAN W; REATEGUI RIVERA, CHRISTIAN; TSAI, TE-YI; GABRIEL, AILEEN; FINKELSTEIN, JOSEPH"
+        }
+      ]
+    },
+    {
+      "id": "abstract:chest:2024:hypercapnia-adverse-events",
+      "doi": "10.1016/j.chest.2024.06.3377",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "ANDERSON-BELL, DUSTIN; LOCKE, BRIAN W"
+        }
+      ]
+    },
+    {
+      "id": "abstract:chest:2025:tcco2-sensor-performance",
+      "doi": "10.1016/j.chest.2025.07.3877",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "ANDERSON-BELL, DUSTIN; LOCKE, BRIAN W"
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2024:bicarbonate-hypercapnia",
+      "doi": "10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "Locke, B.W.; Richards, W.; Brown, J.P.; Gouripeddi, R.; Sundar, K.M."
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2025:tcco2-performance",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a2683",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "Anderson-Bell, D.; Locke, B.W.; Gouripeddi, R.; Richards, W."
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2025:inpatient-emergency-leadership",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a5624",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "Ryden, A.G.; Krauspe, E.; Patel, S.; Wayne, R.; Davis, M.; Locke, B.W."
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2025:asplenia-pulmonary-embolism",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a6391",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "White, D.; Raif, K.E.; Locke, B.W.; Dodson, M.W."
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2025:hypercapnia-evaluation-utah",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a7426",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "Locke, B.W.; Madsen, M.; Gibson, M.; Brown, S.M.; Peltan, I.D."
         }
       ]
     }
   ],
   "source_conflicts": [
     {
-      "id": "doi:10.1007/978-3-031-66538-7_4",
-      "doi": "10.1007/978-3-031-66538-7_4",
+      "id": "doi:10.1016/j.chest.2023.07.3871",
+      "doi": "10.1016/j.chest.2023.07.3871",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "canonical": "Locke BW, Scarpato B, Bledsoe J, Knox D, Conner K, Stoddard G, Cirulis MM, Elliott CG, Dodson MW",
+          "source": "W. LOCKE, BRIAN; SCARPATO, BRITTANY; BLEDSOE, JOSEPH; KNOX, DANIEL; CONNER, KAREN; STODDARD, GREGORY; M. CIRULIS, MEGHAN; GRE ELLIOTT, C; DODSON, MARK W"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.chest.2023.07.3976",
+      "doi": "10.1016/j.chest.2023.07.3976",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "canonical": "Fenger C, Barker J, Creveling P, Tang W, Flis A, Park K, Rosenbluth J, Locke BW, Brown JP",
+          "source": "FENGER, CASEY; BARKER, JAMES; CREVELING, POLLY; TANG, WILLIAM; FLIS, ALEXANDRA; PARK, KEVIN; ROSENBLUTH, JEFFREY; W. LOCKE, BRIAN; BROWN, JEANETTE P"
+        }
+      ]
+    },
+    {
+      "id": "abstract:chest:2024:icu-virtual-reality",
+      "doi": "10.1016/j.chest.2024.06.149",
       "source": "Crossref",
       "fields": [
         {
           "field": "title",
-          "canonical": "Diagnostic Modeling to Identify Unrecognized Inpatient Hypercapnia Using Health Records",
-          "source": "Diagnostic Modeling to Identify Unrecognized Inpatient Hypercapnia Using Health Record Data"
+          "canonical": "Low research-burden study of immersive virtual reality feasibility in ICU",
+          "source": "A LOW RESEARCH-BURDEN STUDY TO ASSESS FEASIBILITY AND INTEREST IN IMMERSIVE VIRTUAL REALITY IN THE INTENSIVE CARE UNIT"
         }
       ]
     },
     {
-      "id": "doi:10.1016/j.chest.2025.08.002",
-      "doi": "10.1016/j.chest.2025.08.002",
+      "id": "doi:10.1093/ajrccm/aamag162.1058",
+      "doi": "10.1093/ajrccm/aamag162.1058",
       "source": "Crossref",
       "fields": [
         {
-          "field": "year",
-          "canonical": 2025,
-          "source": 2026
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
         }
       ]
     },
     {
-      "id": "doi:10.1016/j.jsmc.2024.02.012",
-      "doi": "10.1016/j.jsmc.2024.02.012",
+      "id": "doi:10.1093/ajrccm/aamag162.2740",
+      "doi": "10.1093/ajrccm/aamag162.2740",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.4637",
+      "doi": "10.1093/ajrccm/aamag162.4637",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.4737",
+      "doi": "10.1093/ajrccm/aamag162.4737",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.6420",
+      "doi": "10.1093/ajrccm/aamag162.6420",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.939",
+      "doi": "10.1093/ajrccm/aamag162.939",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
+      "doi": "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "A69. SRN: CLINICAL AND PHYSIOLOGICAL INSIGHTS INTO THE MANAGEMENT OF SDB"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
+      "doi": "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "A69. SRN: CLINICAL AND PHYSIOLOGICAL INSIGHTS INTO THE MANAGEMENT OF SDB"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
+      "doi": "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "B43. ICU MANAGEMENT"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
+      "doi": "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "C110. BRIDGING THE GAPS: SLEEP, NIV, PULMONARY DISEASE, AND COMORBIDITIES"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
+      "doi": "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "A36. SLEEP-RELATED HEALTH SERVICES RESEARCH"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
+      "doi": "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "D30. INTEGRATING OSA AND COMORBIDITIES FOR EFFECTIVE THERAPIES"
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2024:bicarbonate-hypercapnia",
+      "doi": "10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916",
       "source": "Crossref",
       "fields": [
         {
           "field": "title",
-          "canonical": "The Role of Obstructive Sleep Apnea in Hypercapnic Respiratory Failure Identified in Critical Care, Emergency, Inpatient, and Outpatient Settings",
-          "source": "The Role of Obstructive Sleep Apnea in Hypercapnic Respiratory Failure Identified in Critical Care, Inpatient, and Outpatient Settings"
+          "canonical": "Determinants of serum bicarbonate performance for identifying hypercapnia",
+          "source": "Determinants of the Performance of Serum Bicarbonate for Identification of Hypercapnia From Health Record Data"
+        },
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "B108. BREATHE EASY: NAVIGATING THE WORLD OF VENTILATORY DISORDERS"
         }
       ]
     },
     {
-      "id": "doi:10.1177/19433654261428406",
-      "doi": "10.1177/19433654261428406",
+      "id": "abstract:ats:2025:tcco2-performance",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a2683",
       "source": "Crossref",
       "fields": [
         {
           "field": "title",
-          "canonical": "Post-Acute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury",
-          "source": "Postacute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury: A Retrospective Analysis"
+          "canonical": "In silico estimation of transcutaneous CO2 sensor performance",
+          "source": "In Silico Estimation of the Performance of Transcutaneous CO2 Sensors for Detecting Hypercapnia in Newly Admitted Inpatients"
+        },
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
         }
       ]
     },
     {
-      "id": "doi:10.4187/respcare.11573",
-      "doi": "10.4187/respcare.11573",
+      "id": "abstract:ats:2025:inpatient-emergency-leadership",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a5624",
       "source": "Crossref",
       "fields": [
         {
-          "field": "year",
-          "canonical": 2024,
-          "source": 2023
+          "field": "title",
+          "canonical": "Enhancing intern leadership of inpatient emergencies",
+          "source": "Enhancing Intern Leadership of Inpatient Emergencies: Evaluating the Impact of a Seminar Addressing Team Dynamics"
+        },
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2025:asplenia-pulmonary-embolism",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a6391",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "title",
+          "canonical": "Central versus peripheral location of pulmonary embolism in asplenic patients",
+          "source": "Central Versus Peripheral Location of Pulmonary Embolism in Asplenic Patients: Implications for Chronic Thromboembolic Pulmonary Hypertension (CTEPH) Development"
+        },
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2025:hypercapnia-evaluation-utah",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a7426",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "American Thoracic Society International Conference",
+          "source": "American Journal of Respiratory and Critical Care Medicine"
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1183/13993003.congress-2026.pa5421",
+      "doi": "10.1183/13993003.congress-2026.pa5421",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "canonical": "ERS Congress; European Respiratory Journal 68(Suppl 70):PA5421",
+          "source": "Clinical respiratory physiology, exercise and functional imaging"
         }
       ]
     }
