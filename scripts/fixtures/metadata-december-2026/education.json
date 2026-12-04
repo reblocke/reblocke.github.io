@@ -1,0 +1,22 @@
+{
+  "education": [
+    {
+      "id": "education-cu-boulder-bs",
+      "note": "Honors thesis: Named Entity Recognition: Adapting to Microblogging",
+      "dates": "2005–2009"
+    },
+    {
+      "id": "education-msu-ms",
+      "note": "Thesis: The Effect of Boot Stiffness on Collegiate Alpine Ski Racers",
+      "dates": "2010–2012"
+    },
+    {
+      "id": "education-cu-md",
+      "dates": "2012–2016"
+    },
+    {
+      "id": "education-utah-msci",
+      "dates": "2021–2023"
+    }
+  ]
+}

@@ -7,6 +7,7 @@ This public repository publishes Brian W. Locke's academic website and public sc
 ## Canonical sources
 
 - Human-maintained data: `_data/person.yml`, `_data/cv.yml`, and `_data/work.yml`.
+- Human-reviewed source and identity decisions: `_data/metadata_adjudications.yml`. Match both observed values and the identified target.
 - Generated data: `_data/external/`, `_data/generated/`, `llms.txt`, and `research-repositories.*`.
 - Identity, affiliations, disclosure, selection, summaries, relationships, and editorial order must not be inferred from external metadata.
 - New ORCID works remain reconciliation candidates until reviewed.

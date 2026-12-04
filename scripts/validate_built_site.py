@@ -392,6 +392,8 @@ def validate_json_ld(
 
 def validate(site: Path) -> list[str]:
     errors: list[str] = []
+    if (site / "maintenance").exists() or (site / "scripts" / "fixtures").exists():
+        errors.append("maintenance or test fixtures leaked into the published site")
     if not site.is_dir():
         return [f"built site directory does not exist: {site}"]
 
@@ -661,6 +663,10 @@ def validate(site: Path) -> list[str]:
         for item in items
         if item.get("type") == product_type and item.get("selected", {}).get("cv")
     ]
+    expected_cv += [
+        item["id"] for item in items
+        if item["type"] in {"abstract", "poster"} and item.get("selected", {}).get("cv")
+    ]
     if "/cv/" in canonical_pages:
         compare_work_ids("/cv/", canonical_pages["/cv/"].data_work_ids, expected_cv, errors)
         cv_html = route_file(site, "/cv/").read_text(encoding="utf-8")
@@ -720,11 +726,11 @@ def validate(site: Path) -> list[str]:
             if not item:
                 continue
             rendered = normalized_text(fragment)
-            required = [item["type"].replace("-", " ").capitalize()]
+            required = [item["title"], item["type"].replace("-", " ").capitalize()]
             required += [str(item[key]) for key in ("version", "date", "status") if item.get(key)]
             if item["type"] == "preprint":
                 required.append("Not peer reviewed")
-            if route != "/work/":
+            if item.get("authors") and (route != "/work/" or item["type"] in {"abstract", "poster"}):
                 required.append(item["authors"])
             for value in required:
                 if value not in rendered:
@@ -736,6 +742,8 @@ def validate(site: Path) -> list[str]:
                 required_links.append(f'https://doi.org/{item["doi"]}')
             if item.get("url"):
                 required_links.append(item["url"])
+            if item.get("registration_url"):
+                required_links.append(item["registration_url"])
             for related_id in item.get("related_ids", []):
                 related = records[related_id]
                 if related.get("repository"):

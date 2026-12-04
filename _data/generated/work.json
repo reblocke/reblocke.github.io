@@ -51,6 +51,27 @@
   ],
   "items": [
     {
+      "id": "doi:10.2196/preprints.118261",
+      "type": "preprint",
+      "title": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
+      "authors": "Locke B, Kamerath J, Khalaf H, Moore A, Wagenseller D, Collingridge D, Sharma R, Horton M, Gupta R, Smith G, Minick KI, Brown SM",
+      "venue": "JMIR Preprints",
+      "year": 2026,
+      "date": "2026-12-01",
+      "status": "Submitted to JMIR Research Protocols",
+      "doi": "10.2196/preprints.118261",
+      "url": "https://preprints.jmir.org/preprint/118261/",
+      "registration_url": "https://clinicaltrials.gov/study/NCT07804095",
+      "section": "health-services",
+      "summary": "Protocol for a trial of AI-supported care navigation for Medicare Advantage enrollees in Utah. ClinicalTrials.gov first posted the registration (NCT07804095) on September 4, 2026, after the August 17 study start.",
+      "selected": {
+        "homepage": false,
+        "work": true,
+        "cv": true
+      },
+      "order": -30
+    },
+    {
       "id": "doi:10.64898/2026.09.13.26362573",
       "type": "preprint",
       "title": "The information in diagnostic tests",
@@ -786,6 +807,7 @@
       "id": "abstract:chest:2025:tcco2-sensor-performance",
       "type": "abstract",
       "title": "Simulation suggests transcutaneous CO2 sensors may accurately detect hypercapnia across settings",
+      "authors": "Anderson-Bell D, Locke BW",
       "venue": "CHEST",
       "year": 2025,
       "location": "Chicago, IL",
@@ -806,6 +828,7 @@
       "id": "abstract:ats:2025:hypercapnia-evaluation-utah",
       "type": "abstract",
       "title": "Rates of diagnostic evaluation for causes of hypercapnic respiratory failure in Utah",
+      "authors": "Locke BW, Madsen M, Gibson M, Brown SM, Peltan ID",
       "venue": "American Thoracic Society International Conference",
       "year": 2025,
       "location": "San Francisco, CA",
@@ -821,7 +844,8 @@
     {
       "id": "abstract:ats:2025:asplenia-pulmonary-embolism",
       "type": "abstract",
-      "title": "Central versus peripheral location of pulmonary embolism in asplenic patients",
+      "title": "Central Versus Peripheral Location of Pulmonary Embolism in Asplenic Patients: Implications for Chronic Thromboembolic Pulmonary Hypertension (CTEPH) Development",
+      "authors": "White D, Raif KE, Locke BW, Dodson MW",
       "venue": "American Thoracic Society International Conference",
       "year": 2025,
       "location": "San Francisco, CA",
@@ -837,7 +861,8 @@
     {
       "id": "abstract:ats:2025:inpatient-emergency-leadership",
       "type": "abstract",
-      "title": "Enhancing intern leadership of inpatient emergencies",
+      "title": "Enhancing Intern Leadership of Inpatient Emergencies: Evaluating the Impact of a Seminar Addressing Team Dynamics",
+      "authors": "Ryden AG, Krauspe E, Patel S, Wayne R, Davis M, Locke BW",
       "venue": "American Thoracic Society International Conference",
       "year": 2025,
       "location": "San Francisco, CA",
@@ -856,7 +881,8 @@
     {
       "id": "abstract:ats:2025:tcco2-performance",
       "type": "abstract",
-      "title": "In silico estimation of transcutaneous CO2 sensor performance",
+      "title": "In Silico Estimation of the Performance of Transcutaneous CO₂ Sensors for Detecting Hypercapnia in Newly Admitted Inpatients",
+      "authors": "Anderson-Bell D, Locke BW, Gouripeddi R, Richards W",
       "venue": "American Thoracic Society International Conference",
       "year": 2025,
       "location": "San Francisco, CA",
@@ -876,6 +902,7 @@
       "id": "abstract:chest:2024:hypercapnia-adverse-events",
       "type": "abstract",
       "title": "Hypercapnic respiratory failure is infrequently reported as an adverse event in clinical trials",
+      "authors": "Anderson-Bell D, Locke BW",
       "venue": "CHEST",
       "year": 2024,
       "location": "Boston, MA",
@@ -894,7 +921,8 @@
     {
       "id": "abstract:chest:2024:icu-virtual-reality",
       "type": "abstract",
-      "title": "Low research-burden study of immersive virtual reality feasibility in ICU",
+      "title": "A low research-burden study to assess feasibility and interest in immersive virtual reality in the intensive care unit",
+      "authors": "Locke BW, Reategui Rivera C, Tsai TY, Gabriel A, Finkelstein J",
       "venue": "CHEST",
       "year": 2024,
       "location": "Boston, MA",
@@ -914,7 +942,8 @@
     {
       "id": "abstract:ats:2024:bicarbonate-hypercapnia",
       "type": "abstract",
-      "title": "Determinants of serum bicarbonate performance for identifying hypercapnia",
+      "title": "Determinants of the Performance of Serum Bicarbonate for Identification of Hypercapnia from Health Record Data",
+      "authors": "Locke BW, Richards W, Brown JP, Gouripeddi R, Sundar KM",
       "venue": "American Thoracic Society International Conference",
       "year": 2024,
       "location": "San Diego, CA",
@@ -1248,6 +1277,23 @@
       },
       "order": 290,
       "status": "Accepted for presentation; in-person meeting cancelled"
+    },
+    {
+      "id": "abstract:sgim:2020:chief-resident-journal-club",
+      "type": "abstract",
+      "title": "Learner Perceptions of a Novel Approach to Chief Resident-Led Journal Club in the Era of Clinical Practice Guidelines",
+      "authors": "Locke BW, Wright J, Anton M, Raaum S, Milne C",
+      "venue": "Society of General Internal Medicine Annual Meeting",
+      "year": 2020,
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7385936.2/PMC7385936.2.pdf#page=744",
+      "status": "Published in Journal of General Internal Medicine 35(Suppl 1):S744",
+      "section": "teaching-resources",
+      "selected": {
+        "homepage": false,
+        "work": true,
+        "cv": true
+      },
+      "order": 295
     },
     {
       "id": "poster:acp-utah:2018:pneumocystis-hypercalcemia",

@@ -31,10 +31,12 @@ schema_type: "WebPage"
   <section class="cv-section" id="research-software"><h2>Research software</h2><ol class="citation-list">{% for item in work.items %}{% if item.selected.cv and item.type == "software" %}{% include publication-citation.html item=item %}{% endif %}{% endfor %}</ol></section>
   <section class="cv-section" id="educational-resources"><h2>Educational resources</h2><ol class="citation-list">{% for item in work.items %}{% if item.selected.cv and item.type == "educational-resource" %}{% include publication-citation.html item=item %}{% endif %}{% endfor %}</ol></section>
   <section class="cv-section" id="presentations"><h2>Selected presentations</h2>{% for item in work.items %}{% if item.selected.cv and presentation_types contains item.type %}
-    <article class="cv-entry"><p class="cv-entry__dates">{{ item.year }}</p><div>
-      <h3>{{ item.title }}</h3><p>{% if item.type == "poster" %}Conference poster · {% endif %}{{ item.venue }}{% if item.location %}, {{ item.location }}{% endif %}</p>
-      {% if item.status %}<p>{{ item.status }}</p>{% endif %}
-      {% if item.doi %}<p class="item-links"><a href="https://doi.org/{{ item.doi }}">doi:{{ item.doi }}</a></p>{% elsif item.url %}<p class="item-links"><a href="{{ item.url }}">{% if item.type == "poster" %}Poster archive{% else %}Source record{% endif %}</a></p>{% endif %}
+    <article class="cv-entry" data-work-id="{{ item.id | escape }}"><p class="cv-entry__dates">{{ item.year }}</p><div>
+      <h3>{{ item.title }}</h3>
+      {% if item.authors %}<p>{{ item.authors }}</p>{% endif %}
+      <p>{{ item.venue }}{% if item.location %}, {{ item.location }}{% endif %}</p>
+      <p class="item-meta">{% include work-item-meta.html item=item %}</p>
+      <p class="item-links">{% include work-item-links.html item=item %}</p>
     </div></article>
   {% endif %}{% endfor %}</section>
   <section class="cv-section" id="teaching-and-curriculum"><h2>Teaching and curriculum</h2>{% for item in cv.teaching %}<article class="cv-entry"><p class="cv-entry__dates">{{ item.dates }}</p><div><h3>{{ item.title }}</h3><p>{{ item.kind }} · {{ item.organization }}</p>{% if item.url %}<p><a href="{{ item.url }}">{{ item.link_label | default: "Source" }}</a></p>{% endif %}</div></article>{% endfor %}</section>

@@ -4,11 +4,12 @@ This repository publishes <https://reblocke.github.io/> as a small static Jekyll
 
 ## Routine edits
 
-Human-maintained facts live in only three files:
+Edit public facts and review decisions in these files:
 
 - `_data/person.yml`: identity, affiliations, profiles, portrait, and disclosure.
 - `_data/cv.yml`: appointments, training, support, teaching, service, and honors.
-- `_data/work.yml`: curated publications, presentations, topic collections, repositories, live project-site links, relationships, and editorial selections.
+- `_data/work.yml`: curated publications, presentations, topic collections, repositories, live project-site links, relationships, and editorial selections. The optional `registration_url` links a cited work to its public trial registration.
+- `_data/metadata_adjudications.yml` records reviewed differences and ORCID identities.
 
 Work items distinguish publications (`journal-article`, `conference-paper`, `preprint`, `commentary`, `letter`), presentations (`abstract`, `poster`), and scholarly products (`protocol`, `dataset`, `software`, `educational-resource`). Only publication types enter `/publications/`; selected products have separately labeled sections on `/cv/`. Optional `url`, quoted ISO `date`, `version`, and `status` describe the cited record without implying peer review, clinical validation, or a formal software release. Preserve each product's own author order. Use `related_ids` to link companions and repositories; a repository paired through `display_with` stays in the catalog but does not repeat as standalone Work. Keep a DOI on its publication/product record and resolve the repository's citation through `related_id`.
 
@@ -51,7 +52,11 @@ GH_TOKEN="$(gh auth token)" python3 scripts/audit_llm_readiness.py --manifest re
 
 The monthly workflow retrieves public metadata from GitHub, ORCID, Crossref, and PubMed, regenerates the site, validates it, and opens a review pull request. It never publishes directly.
 
-The generated reconciliation report separates unmatched ORCID candidates, fields missing from canonical records, and material source conflicts. DOI or PMID matches anywhere in the canonical work registry count as represented; external metadata never overwrites curated content automatically.
+The index generator reconciles the checked-in harvest against current work and CV records. The report lists missing fields, unresolved differences, ambiguous identifiers, unmatched records, differences in the title or year of ORCID records with matching identifiers, and acknowledged differences with their original values. Identifier-free ORCID title matches are suggestions. Each reviewed identity maps a specific ORCID work to a publication or education record.
+
+Use the `fields` list for a reviewed disagreement. Each decision records the source, normalized DOI, stable work ID, field, exact source and canonical values, the `accept_canonical` disposition, rationale, evidence URL, and ISO review date. A field decision pins the target PMID with `canonical_pmid` when present. Omitting it binds the decision to a target with no PMID. A PubMed field decision also requires `source_pmid`. The `orcid` list binds a put code to a target kind and ID and records the title, year, type, DOI, and PMID observed on both sides. Include null identifiers explicitly. Changes to these values reopen review. The report distinguishes stale decisions from decisions whose source records are absent in the current harvest. Invalid or duplicate decisions confer no approval.
+
+To reproduce the [December review](maintenance/2026-12-03-metadata-evidence.md), run `bundle exec ruby scripts/test_december_replay.rb`. Pass `--current` to print the reconciliation of the frozen December harvest against today's canonical data. Both commands run offline.
 
 The refresh retains the website repository's public GitHub metadata but omits its self-changing `updated_at` value so deployment commits do not manufacture metadata-only pull requests.
 
@@ -64,6 +69,10 @@ bin/check
 ```
 
 `ORCID_CLIENT_ID` and `ORCID_CLIENT_SECRET` may be configured for authenticated ORCID Public API access. The public endpoint is used for this single public record when credentials are absent. `NCBI_API_KEY` is optional for higher PubMed request limits.
+
+For independent candidate discovery, append `--discover` to the refresh command or select **discover** in the manual workflow. The pilot searches PubMed by ORCID or author and affiliation, and Crossref by ORCID. Each search covers up to 90 days of index activity, retrieves at most 200 records per source per run, and overlaps the previous completed window. Publication dates and index dates appear separately. The discovery report links records sharing identifiers, records the author evidence for each candidate, and leaves selection to the reviewer. A scheduled run uses the ordinary identifier refresh. The pilot can miss older deposits, unindexed works, missing ORCIDs, and publications under other affiliations.
+
+The refresh summary reports counts, per-source completion, and records retained after a failed or incomplete request. Review the indicated issues alongside the reconciliation and discovery reports. If a source is incomplete and a refresh PR is open, the workflow retains that PR’s head, updates its description, and attaches the attempted refresh as an Actions artifact.
 
 Google Scholar remains the linked comprehensive profile. It does not provide a supported automated profile API, so the site does not scrape it.
 
