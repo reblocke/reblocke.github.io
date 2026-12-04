@@ -1,6 +1,6 @@
 # Implementation ticket: December 2026 scholarly metadata remediation
 
-**Status:** implementation requested; ticket only. No canonical citation, workflow, build, or deployment has been changed by this ticket.  
+This ticket records the original request. The [evidence ledger](2026-12-03-metadata-evidence.md) documents the subsequent citation review. PR #32 records implementation results and CI.
 **Repository:** reblocke/reblocke.github.io (public; default branch `master`).  
 **Objective:** make the monthly review report discriminate genuine changes to the scholarly record from known differences in citation representation. Correct incomplete citations, preserve author order and publication type, and retain review-gated publishing.
 

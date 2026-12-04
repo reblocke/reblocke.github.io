@@ -6,9 +6,11 @@ require "fileutils"
 require "json"
 require "tmpdir"
 require "yaml"
+require_relative "metadata_reconciliation"
 
 ROOT = File.expand_path("..", __dir__)
 GENERATED_PATHS = [
+  "_data/external/reconciliation.generated.json",
   "llms.txt",
   "research-repositories.json",
   "research-repositories.csv",
@@ -21,9 +23,11 @@ def load_yaml(path)
   YAML.safe_load_file(File.join(ROOT, path), aliases: false) || {}
 end
 
-def load_json(path, fallback)
+def load_json(path, fallback = nil)
   full = File.join(ROOT, path)
-  File.exist?(full) ? JSON.parse(File.read(full)) : fallback
+  return fallback if fallback && !File.exist?(full)
+
+  JSON.parse(File.read(full))
 end
 
 def generate(destination)
@@ -31,6 +35,15 @@ def generate(destination)
   routes = load_yaml("config/routes.yml")
   github = load_json("_data/external/github_repositories.generated.json", [])
   github_by_name = github.to_h { |record| [record["full_name"], record] }
+
+  adjudications = MetadataReconciliation.load_adjudications(File.join(ROOT, "_data/metadata_adjudications.yml"))
+  reconciliation = MetadataReconciliation.build(
+    work: work, cv: load_yaml("_data/cv.yml"), adjudications: adjudications,
+    orcid_records: load_json("_data/external/orcid_works.generated.json"),
+    crossref_records: load_json("_data/external/crossref_works.generated.json"),
+    pubmed_records: load_json("_data/external/pubmed_works.generated.json")
+  )
+  write_file(destination, "_data/external/reconciliation.generated.json", MetadataReconciliation.stable_pretty_json(reconciliation) + "\n")
 
   # External metadata is reconciliation evidence, not a second editorial source.
   # Scheduled pull requests expose proposed changes for review; rendered facts
@@ -126,8 +139,15 @@ end
 
 mode = ARGV.first || "--check"
 if mode == "--write"
-  GENERATED_PATHS.each { |path| FileUtils.rm_rf(File.join(ROOT, path)) }
-  generate(ROOT)
+  Dir.mktmpdir("site-generated-") do |tmp|
+    generate(tmp)
+    GENERATED_PATHS.each do |path|
+      source = File.join(tmp, path)
+      destination = File.join(ROOT, path)
+      FileUtils.rm_rf(destination) if File.directory?(source)
+      FileUtils.cp_r(source, destination)
+    end
+  end
   puts "Generated site indexes and redirects."
 elsif mode == "--check"
   Dir.mktmpdir("site-generated-") do |tmp|

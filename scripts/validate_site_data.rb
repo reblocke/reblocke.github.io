@@ -295,6 +295,9 @@ item_types = %w[journal-article conference-paper preprint commentary letter abst
 items.each do |item|
   errors << "#{item['id']} has unknown work type #{item['type']}" unless item_types.include?(item["type"])
   errors << "#{item['id']} url must be HTTPS" if item["url"] && !valid_https_url?(item["url"])
+  if item.key?("registration_url") && !valid_https_url?(item["registration_url"])
+    errors << "#{item['id']} registration_url must be HTTPS"
+  end
   %w[version status].each do |field|
     errors << "#{item['id']} #{field} must be nonempty text" if item.key?(field) && !nonempty_string?(item[field])
   end
@@ -416,6 +419,11 @@ catalog_csv_path = File.join(ROOT, "research-repositories.csv")
 if File.exist?(catalog_csv_path)
   catalog_csv = CSV.read(catalog_csv_path, headers: true)
   errors << "generated catalog CSV schema mismatch" unless catalog_csv.headers == EXPECTED_CATALOG_COLUMNS
+end
+
+reconciliation = JSON.parse(File.read(File.join(ROOT, "_data/external/reconciliation.generated.json")))
+reconciliation.fetch("adjudication_issues").each do |issue|
+  errors << "Invalid #{issue['kind']} adjudication: #{issue['reason']} (#{issue['decision'].inspect})" if issue["status"] == "invalid"
 end
 
 generated_work_path = File.join(ROOT, "_data/generated/work.json")
