@@ -1,12 +1,19 @@
 {% assign item = include.item %}
+{% assign item_heading = include.heading | default: "h3" %}
+{% assign type_label = nil %}
+{% if item.type == "abstract" and item.venue %}
+  {% assign meeting = item.venue | split: ";" | first | replace: "American Thoracic Society International Conference", "ATS" | replace: "Society of General Internal Medicine Annual Meeting", "SGIM" %}
+  {% capture type_label %}{{ meeting }} conference abstract{% endcapture %}
+{% endif %}
 <article class="work-item" data-work-id="{{ item.id | escape }}">
-  <p class="item-meta">{{ item.year }} · {% include work-item-meta.html item=item %}</p>
-  <h3>{{ item.title }}</h3>
+  <p class="item-meta">{{ item.year }} · {% include work-item-meta.html item=item type_label=type_label %}</p>
+  <{{ item_heading }}>{{ item.title }}</{{ item_heading }}>
   {% if item.type == "abstract" or item.type == "poster" %}
     {% if item.authors %}<p>{{ item.authors }}</p>{% endif %}
   {% endif %}
   {% if item.summary %}<p class="prose">{{ item.summary }}</p>{% endif %}
   <p class="item-links">
-    {% include work-item-links.html item=item %}
+    {% include work-item-links.html item=item show_tool_notes=true %}
   </p>
+  {% if item.timeline %}<p class="prose">{{ item.timeline }}</p>{% endif %}
 </article>

@@ -29,7 +29,6 @@
 - The association of weight loss from anti-obesity medications or bariatric surgery and apnea-hypopnea index in obstructive sleep apnea (2024): https://doi.org/10.1111/obr.13697
 - Assessing Foundation Models' Transferability to Physiological Signals in Precision Medicine (2024): https://doi.org/10.48550/arxiv.2412.03427
 - Immersive Virtual Reality Use in Medical Intensive Care: Mixed Methods Feasibility Study (2024): https://doi.org/10.2196/62842
-- Use of High-Dose Hydroxocobalamin for Septic Shock (2025): https://doi.org/10.1016/j.chest.2025.01.016
 - Surgical and N95 Masks in Chronic Hypercapnic Respiratory Failure: What Physiology Can and Cannot Tell Us (2026): https://doi.org/10.1177/19433654261424871
 - The Role of Obstructive Sleep Apnea in Hypercapnic Respiratory Failure Identified in Critical Care, Inpatient, and Outpatient Settings (2024): https://doi.org/10.1016/j.jsmc.2024.02.012
 - Seeing the random forest for the Zzz's: machine learning's new role in sleep science (2025): https://doi.org/10.5664/jcsm.11674

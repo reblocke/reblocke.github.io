@@ -11,7 +11,7 @@ schema_type: "CollectionPage"
 <article class="site-container page page--cv">
   <header class="page-header prose">
     <h1>Publications</h1>
-    <p>Journal articles, conference papers, preprints, commentaries, and letters from the public publication record. For a curated view, see <a href="/work/">selected work</a>; additional records are available through <a href="{{ person.profiles.google_scholar }}">Google Scholar</a> and <a href="{{ person.profiles.orcid }}">ORCID</a>.</p>
+    <p>This list includes journal articles, conference papers, preprints, commentaries, and letters. See the CV for <a href="/cv/#presentations">selected conference abstracts and posters</a>, or browse <a href="/work/">research by topic</a>. Additional records appear on <a href="{{ person.profiles.google_scholar }}">Google Scholar</a> and <a href="{{ person.profiles.orcid }}">ORCID</a>.</p>
   </header>
 
   <section class="cv-section" aria-labelledby="publication-list-heading">

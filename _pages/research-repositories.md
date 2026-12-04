@@ -6,7 +6,10 @@ description: "Public research and teaching repositories associated with Brian W.
 schema_type: "CollectionPage"
 ---
 <article class="site-container page page--catalog">
-  <header class="page-header prose"><h1>Public research repositories</h1><p>This secondary catalog lists durable public repository metadata. Scholarly selection and interpretation appear on the <a href="/work/">Work page</a>.</p></header>
+  <header class="page-header prose">
+    <h1>Public research repositories</h1>
+    <p>Find research code, teaching tools, and information about which data are publicly available. To find the papers behind selected projects, browse <a href="/work/">research by topic</a>.</p>
+  </header>
   <div class="repository-list">
     {% for repo in site.data.generated.research_repositories %}
       <article class="repository-item">

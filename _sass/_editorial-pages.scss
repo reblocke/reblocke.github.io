@@ -24,7 +24,11 @@
 .cv-name { margin-bottom: var(--space-3); font-family: var(--font-serif); font-size: 1.25rem; font-weight: 600; }
 .work-section, .cv-section { scroll-margin-top: var(--space-5); margin-top: var(--space-8); }
 .work-section > h2, .cv-section > h2 { padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-rule); }
+#teaching-resources > h3 { margin-top: var(--space-5); }
 .work-item, .cv-entry, .repository-item { padding-block: var(--space-5); border-bottom: 1px solid var(--color-rule); break-inside: avoid; }
+.work-item h4 { margin: 0 0 var(--space-2); font-size: 1rem; line-height: 1.4; }
+.work-item .tool-use-note { flex-basis: 100%; font-weight: 400; }
+.work-item .item-links + .prose { margin-top: var(--space-3); }
 .work-item p:last-child, .cv-entry p:last-child, .repository-item p:last-child { margin-bottom: 0; }
 .cv-entry { display: grid; grid-template-columns: 1fr; gap: var(--space-1) var(--space-5); }
 .cv-entry__dates { margin-bottom: 0; color: var(--color-muted); font-variant-numeric: tabular-nums; font-weight: 600; }
