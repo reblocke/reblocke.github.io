@@ -13,6 +13,7 @@
 
 ## Selected scholarly work
 
+- AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (2026): https://doi.org/10.2196/preprints.118261
 - The information in diagnostic tests (2026): https://doi.org/10.64898/2026.09.13.26362573
 - Meaning of clinical calculator results: a cross-sectional analysis of the MDCalc catalogue (2026): https://doi.org/10.64898/2026.09.08.26362556
 - Large language models generate diagnostic likelihood ratios with low mean bias but wide dispersion (2026): https://doi.org/10.1038/s41598-026-61766-2
@@ -53,12 +54,12 @@
 - C75-09 Chief Complaint Profiles in Hypercapnic Respiratory Failure: A Natural Language Processing Study of MIMIC-IV (2026): https://doi.org/10.1093/ajrccm/aamag162.4737
 - Simulation suggests transcutaneous CO2 sensors may accurately detect hypercapnia across settings (2025): https://doi.org/10.1016/j.chest.2025.07.3877
 - Rates of diagnostic evaluation for causes of hypercapnic respiratory failure in Utah (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a7426
-- Central versus peripheral location of pulmonary embolism in asplenic patients (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a6391
-- Enhancing intern leadership of inpatient emergencies (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a5624
-- In silico estimation of transcutaneous CO2 sensor performance (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a2683
+- Central Versus Peripheral Location of Pulmonary Embolism in Asplenic Patients: Implications for Chronic Thromboembolic Pulmonary Hypertension (CTEPH) Development (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a6391
+- Enhancing Intern Leadership of Inpatient Emergencies: Evaluating the Impact of a Seminar Addressing Team Dynamics (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a5624
+- In Silico Estimation of the Performance of Transcutaneous CO₂ Sensors for Detecting Hypercapnia in Newly Admitted Inpatients (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a2683
 - Hypercapnic respiratory failure is infrequently reported as an adverse event in clinical trials (2024): https://doi.org/10.1016/j.chest.2024.06.3377
-- Low research-burden study of immersive virtual reality feasibility in ICU (2024): https://doi.org/10.1016/j.chest.2024.06.149
-- Determinants of serum bicarbonate performance for identifying hypercapnia (2024): https://doi.org/10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916
+- A low research-burden study to assess feasibility and interest in immersive virtual reality in the intensive care unit (2024): https://doi.org/10.1016/j.chest.2024.06.149
+- Determinants of the Performance of Serum Bicarbonate for Identification of Hypercapnia from Health Record Data (2024): https://doi.org/10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916
 - Decomposing treatment effect estimation reveals asymmetric clinical knowledge in large language models: analysis code, frozen prompts and aggregate results (2026): https://doi.org/10.55157/csd.nnt.2026.001
 - Parallel Circulation Oxygen Explorer (2026): https://reblocke.github.io/work/
 - VBG Acid–Base Explorer (2026): https://reblocke.github.io/work/
@@ -74,6 +75,7 @@
 - Changes in Bicarbonate in Patients at Risk for Obesity Hypoventilation Undergoing Bariatric Surgery (2022): https://doi.org/10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996
 - The Effect of OSA Severity and CPAP Adherence on Weight Regain After Bariatric Surgery (2020): https://doi.org/10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439
 - Spectrum of Central Sleep Apnea at an Academic Sleep Center Between 2016-2018 and Treatment Responses to CPAP vs. Adaptive Servo Ventilation (2020): https://doi.org/10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430
+- Learner Perceptions of a Novel Approach to Chief Resident-Led Journal Club in the Era of Clinical Practice Guidelines (2020): https://pmc-oa-opendata.s3.amazonaws.com/PMC7385936.2/PMC7385936.2.pdf#page=744
 
 ## Machine-readable data
 
