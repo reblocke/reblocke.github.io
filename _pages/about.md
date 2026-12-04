@@ -28,11 +28,12 @@ schema_main_entity: true
   {% for paragraph in person.biography %}
     <p>{{ paragraph }}</p>
   {% endfor %}
+  <a href="/cv/#disclosure">Professional disclosure</a>
 </section>
 
 <section class="section section--surface">
   <div class="site-container">
-    <h2>Research themes</h2>
+    <h2>Research questions</h2>
     <div class="theme-grid">
       {% for theme in person.research_themes %}
         <article><h3>{{ theme.title }}</h3><p>{{ theme.description }}</p></article>
@@ -43,10 +44,10 @@ schema_main_entity: true
 </section>
 
 <section class="site-container section" id="selected-work">
-  <header class="section-heading prose"><h2>Selected work</h2><p>Recent publications that represent the breadth of the current research program.</p></header>
+  <h2 class="section-heading">Selected work</h2>
   <div class="featured-grid">
     {% assign homepage_items = work.items | where_exp: "item", "item.selected.homepage == true" %}
     {% for item in homepage_items %}{% include work-card.html item=item %}{% endfor %}
   </div>
-  <p class="closing-link">View <a href="/work/">selected work</a>, browse <a href="/publications/">all publications</a>, or read the <a href="/cv/">public curriculum vitae</a>.</p>
+  <p class="closing-link">Explore <a href="/work/">research, software, and teaching materials</a>, browse <a href="/publications/">publications and preprints</a>, or see <a href="/cv/#presentations">meeting abstracts and posters on the CV</a>.</p>
 </section>

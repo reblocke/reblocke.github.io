@@ -60,6 +60,7 @@
   background: var(--color-background);
 }
 .featured-work > p:not(.item-meta):not(.item-links) { max-width: 52ch; }
+.featured-byline { color: var(--color-muted); font-size: 0.94rem; }
 .featured-work .item-links { margin-top: auto; padding-top: var(--space-3); }
 .item-meta {
   margin-bottom: var(--space-2);

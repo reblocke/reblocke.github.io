@@ -15,9 +15,9 @@ schema_type: "WebPage"
     <h1>Curriculum Vitae</h1>
     <p class="cv-name">{{ person.name }}</p>
     {% include affiliations.html %}
-    <p class="prose">A compact public academic CV. Browse the <a href="/publications/">complete publication list</a>; additional records are available through <a href="{{ person.profiles.google_scholar }}">Google Scholar</a> and <a href="{{ person.profiles.orcid }}">ORCID</a>.</p>
+    <p class="prose">This CV includes selected publications, conference abstracts, and posters. See <a href="/publications/">Publications</a> for journal articles, conference papers, preprints, commentaries, and letters. Additional records appear on <a href="{{ person.profiles.google_scholar }}">Google Scholar</a> and <a href="{{ person.profiles.orcid }}">ORCID</a>.</p>
     <nav class="anchor-index" aria-label="CV sections">
-      <a href="#appointments">Appointments</a><a href="#training">Training</a><a href="#support">Support</a><a href="#publications">Publications</a><a href="#presentations">Presentations</a><a href="#teaching-and-curriculum">Teaching</a><a href="#service">Service</a>
+      <a href="#appointments">Appointments</a><a href="#training">Training</a><a href="#support">Research support</a><a href="#publications">Selected publications</a><a href="#registered-protocols">Protocols</a><a href="#datasets">Datasets</a><a href="#research-software">Research software</a><a href="#educational-resources">Educational resources</a><a href="#presentations">Conference abstracts and posters</a><a href="#teaching-and-curriculum">Teaching</a><a href="#service">Service</a><a href="#disclosure">Professional disclosure</a>
     </nav>
   </header>
 

@@ -133,10 +133,15 @@ def duplicate_graph_id(site: Path) -> None:
 
 
 def remove_integrated_biography(site: Path) -> None:
-    replace_once(
+    rewrite(
         route_file(site, "/"),
-        "My research examines how respiratory failure is recognized, measured, and managed across health systems, with particular emphasis on hypercapnic respiratory failure and care after hospitalization. I use linked EHR and claims data, computable phenotypes, clinical prediction, causal inference, and pragmatic trials, and develop reproducible analytical tools in Stata, R, and Python.",
-        "Biography paragraph removed.",
+        lambda text: re.sub(
+            r'(<section\b[^>]*\bid="about"[^>]*>\s*<h2\b[^>]*>.*?</h2>\s*<p>.*?</p>)\s*<p>.*?</p>',
+            r"\1",
+            text,
+            count=1,
+            flags=re.S,
+        ),
     )
 
 
@@ -250,6 +255,11 @@ def mutations() -> list[Mutation]:
             "homepage-biography",
             "/ About biography paragraphs must exactly match person.yml",
             remove_integrated_biography,
+        ),
+        Mutation(
+            "featured-byline",
+            "featured byline does not match",
+            lambda site: replace_once(route_file(site, "/"), "<strong>Locke BW</strong>", "Locke BW"),
         ),
         Mutation(
             "redirect-visible-target",

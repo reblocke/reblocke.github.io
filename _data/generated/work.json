@@ -30,11 +30,12 @@
     {
       "id": "hypercapnic-respiratory-failure",
       "title": "Hypercapnic Respiratory Failure and Respiratory Measurement",
-      "description": "Research on how hypercapnic respiratory failure is identified, measured, and interpreted across clinical settings, including related sleep-disordered breathing and physiologic measurement.",
+      "description": "Which patients with elevated carbon dioxide do we identify at hospital admission, and how often do we look for the cause? These studies examine how the answer depends on the blood gas sample, the definition of respiratory failure, and the tests clinicians order.",
       "permalink": "/topics/hypercapnic-respiratory-failure/",
       "item_ids": [
         "doi:10.1016/j.chest.2025.08.002",
         "doi:10.64898/2026.07.03.26357242",
+        "doi:10.1007/978-3-031-66538-7_4",
         "doi:10.1111/obr.13697",
         "doi:10.1177/19433654261424871",
         "doi:10.1016/j.jsmc.2024.02.012",
@@ -43,6 +44,7 @@
         "doi:10.1093/ajrccm/aamag162.4637",
         "doi:10.1093/ajrccm/aamag162.4737",
         "abstract:chest:2025:tcco2-sensor-performance",
+        "abstract:ats:2025:hypercapnia-evaluation-utah",
         "abstract:ats:2025:tcco2-performance",
         "abstract:chest:2024:hypercapnia-adverse-events",
         "abstract:ats:2024:bicarbonate-hypercapnia"
@@ -61,9 +63,11 @@
       "status": "Submitted to JMIR Research Protocols",
       "doi": "10.2196/preprints.118261",
       "url": "https://preprints.jmir.org/preprint/118261/",
+      "source_label": "Read the JMIR preprint",
       "registration_url": "https://clinicaltrials.gov/study/NCT07804095",
       "section": "health-services",
-      "summary": "Protocol for a trial of AI-supported care navigation for Medicare Advantage enrollees in Utah. ClinicalTrials.gov first posted the registration (NCT07804095) on September 4, 2026, after the August 17 study start.",
+      "summary": "ASCEND-MA asks whether offering AI-supported, nurse-reviewed care navigation alongside usual care changes how much Medicare Advantage plans pay for care. Among Utah members at risk of a large increase in spending, the trial will compare average spending per participant during up to 12 months of coverage.",
+      "timeline": "The trial began August 17, 2026. The investigators submitted the registration on August 27, and ClinicalTrials.gov first posted it on September 4. The protocol preprint is dated December 1.",
       "selected": {
         "homepage": false,
         "work": true,
@@ -192,7 +196,7 @@
       "doi": "10.1177/19433654261428406",
       "pmid": "41823210",
       "section": "health-services",
-      "summary": "A retrospective cohort analysis of ventilator weaning and discharge outcomes after cervical spinal cord injury.",
+      "summary": "Of 39 adults with cervical spinal cord injury who entered one rehabilitation hospital on continuous ventilation, 62% came off invasive ventilation by discharge.",
       "related_ids": [
         "repo:reblocke/NRH-SCI-Vent"
       ],
@@ -213,7 +217,7 @@
       "doi": "10.1016/j.chest.2025.08.002",
       "pmid": "40885535",
       "section": "respiratory-failure",
-      "summary": "A comparison of reproducible EHR definitions for identifying hypercapnic respiratory failure.",
+      "summary": "Ten published definitions of hypercapnic respiratory failure identified different groups in the same emergency department and inpatient records. Across those groups, 60-day mortality ranged from 12% to 28%.",
       "related_ids": [
         "repo:reblocke/Hypercap-Case-Definitions"
       ],
@@ -253,7 +257,7 @@
       "year": 2024,
       "doi": "10.1007/978-3-031-66538-7_4",
       "section": "evidence-and-prediction",
-      "summary": "A health-record model for identifying inpatient hypercapnia that may otherwise go unrecognized.",
+      "summary": "Two models used demographics and routine admission labs to identify hypercapnia in hospitalized adults who had arterial blood gas testing. When tested in a different region, both models had an area under the ROC curve of 0.76.",
       "selected": {
         "homepage": true,
         "work": true,
@@ -309,7 +313,7 @@
       "doi": "10.1111/obr.13697",
       "pmid": "38342767",
       "section": "respiratory-failure",
-      "summary": "A systematic review and meta-regression relating weight loss to change in sleep-apnea severity.",
+      "summary": "Across 10 randomized trials of medication or bariatric surgery for obstructive sleep apnea, each additional percentage point of average weight loss was associated with 0.45 fewer apneas or hypopneas per hour of sleep (95% CI, 0.18 to 0.73 fewer).",
       "related_ids": [
         "repo:reblocke/AOM-and-Bari-Surg-for-OSA-SRMA"
       ],
@@ -345,7 +349,7 @@
       "year": 2024,
       "doi": "10.2196/62842",
       "section": "health-services",
-      "summary": "A mixed-methods evaluation of immersive virtual reality among medical intensive-care patients.",
+      "summary": "At one hospital, 20 of the 35 eligible ICU patients offered an immersive virtual reality session agreed to try it.",
       "related_ids": [
         "repo:reblocke/vr_icu"
       ],
@@ -368,7 +372,7 @@
       "section": "respiratory-failure",
       "selected": {
         "homepage": false,
-        "work": true,
+        "work": false,
         "cv": true
       },
       "order": 42
@@ -1025,7 +1029,7 @@
       "date": "2026-09-22",
       "status": "Deployed educational/research application; not clinically validated",
       "section": "software-and-repositories",
-      "summary": "An interactive educational and research exploration of parallel circulation and oxygen transport. No formal release version is claimed; source-replication caveats remain documented in the repository.",
+      "summary": "Vary pulmonary and systemic blood flow in a steady-state model to see how each affects oxygen delivery and venous oxygen saturation.",
       "related_ids": [
         "repo:reblocke/single_vent_sim"
       ],
@@ -1047,7 +1051,7 @@
       "version": "0.6.1",
       "status": "Public research preview; source version; not clinically validated",
       "section": "software-and-repositories",
-      "summary": "A research and educational acid–base explorer. The version and date follow the source citation file; do not enter patient information or use it for clinical decisions.",
+      "summary": "Explore how venous blood gas and serum chemistry values inform the interpretation of an acid–base disorder. The tool shows which findings follow from the measurements and which are estimates. Enter only synthetic values. Do not enter patient information or use the tool for clinical decisions.",
       "related_ids": [
         "repo:reblocke/VBG_interpreter"
       ],
@@ -1115,7 +1119,7 @@
       "status": "Working educational materials",
       "url": "https://github.com/reblocke/pap_rad_hmv/blob/main/PAP_RAD_HMV_Companion_v2.md",
       "section": "teaching-resources",
-      "summary": "A working text companion for pulmonary and critical care fellows covering PAP, respiratory assist devices, and home mechanical ventilators.",
+      "summary": "Pulmonary and critical care fellows can compare the clinical uses and coverage histories of positive airway pressure, respiratory assist devices, and home mechanical ventilators.",
       "selected": {
         "homepage": false,
         "work": true,
@@ -1286,6 +1290,7 @@
       "venue": "Society of General Internal Medicine Annual Meeting",
       "year": 2020,
       "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7385936.2/PMC7385936.2.pdf#page=744",
+      "source_label": "Read the SGIM abstract (PDF, p. S744)",
       "status": "Published in Journal of General Internal Medicine 35(Suppl 1):S744",
       "section": "teaching-resources",
       "selected": {
@@ -1402,8 +1407,9 @@
       "selected_work": true,
       "order": 220,
       "live_url": "https://reblocke.github.io/tcco2-accuracy/",
-      "live_label": "Live tool",
-      "data_availability": "Research calculator for predicting simultaneous arterial CO₂ from a transcutaneous reading. It reports a 95% prediction interval and probabilities of PaCO₂ ≥45 and ≥52 mmHg across four settings, using approved aggregate predictions based on patients who undergo arterial blood gas testing in TriNetX. Patient records and exact arterial CO₂ distributions remain private."
+      "live_label": "Open the research calculator",
+      "usage_note": "This calculator estimates arterial CO₂ at the time of a transcutaneous reading. It combines published comparisons of paired measurements with arterial CO₂ values from TriNetX patients who underwent arterial blood gas testing. The predictions still need validation in an independent cohort with paired measurements.",
+      "data_availability": "For a transcutaneous reading, the calculator reports a 95% prediction interval for simultaneous arterial CO₂ and the probabilities of PaCO₂ ≥45 and ≥52 mmHg across four settings. The published estimates use aggregate data. Patient records and exact arterial CO₂ distributions remain private."
     },
     {
       "id": "repo:reblocke/Hypercap-Trial-Adverse-Events",
@@ -1470,6 +1476,7 @@
       "license": "Apache-2.0",
       "selected_work": true,
       "order": 270,
+      "summary": "Use simulated cases to see how a test result changes the probabilities of several competing diagnoses.",
       "data_availability": "Synthetic teaching examples and animation source only; no patient data. Final narrated movies are not public."
     },
     {
@@ -1484,6 +1491,7 @@
       "order": 280,
       "live_url": "https://reblocke.github.io/U-of-U-IM-Codes-and-Rapid-Responses/",
       "live_label": "Teaching site",
+      "summary": "Residents can rehearse leading a code or rapid response with bedside nurses, from assigning roles to handing off care.",
       "data_availability": "Educational materials only."
     },
     {
@@ -1495,6 +1503,7 @@
       "license": "MIT",
       "selected_work": true,
       "order": 290,
+      "summary": "Pulmonary fellows can use the workshop handout to set up statistical software, plot data, and interpret a regression model.",
       "data_availability": "Teaching materials only."
     },
     {
@@ -1508,6 +1517,7 @@
       "order": 300,
       "live_url": "https://reblocke.github.io/intro_clin_research/",
       "live_label": "Teaching site",
+      "summary": "Students, residents, and fellows can use this workbook to choose a research question, design a study, and plan the analysis.",
       "data_availability": "Teaching materials only."
     },
     {

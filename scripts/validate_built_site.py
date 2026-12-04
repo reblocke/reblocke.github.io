@@ -635,6 +635,17 @@ def validate(site: Path) -> list[str]:
 
     items = work.get("items", [])
     topics = work.get("topics", [])
+    if "/" in canonical_pages:
+        featured = [item for item in items if item.get("selected", {}).get("homepage")]
+        compare_work_ids("/", canonical_pages["/"].data_work_ids, [item["id"] for item in featured], errors)
+        cards = dict(re.findall(r'<article\b[^>]*data-work-id="([^"]+)"[^>]*>(.*?)</article>', homepage_html, re.S))
+        for item in featured:
+            byline = re.search(r'<p class="featured-byline">(.*?)</p>', cards.get(item["id"], ""), re.S)
+            markup = byline.group(1) if byline else ""
+            names = unescape(re.sub(r"<[^>]+>", "", markup)).strip()
+            highlighted = re.findall(r"<strong>(.*?)</strong>", markup)
+            if names != item["authors"] or highlighted != [person.get("citation_name")]:
+                errors.append(f"/ {item['id']} featured byline does not match the published order and highlighted author")
     expected_publications = [item["id"] for item in items if item.get("type") in PUBLICATION_TYPES]
     if "/publications/" in canonical_pages:
         compare_work_ids(
@@ -643,12 +654,12 @@ def validate(site: Path) -> list[str]:
             expected_publications,
             errors,
         )
-    expected_work = [
-        item["id"]
-        for section in work.get("sections", [])
-        for item in items
-        if item.get("section") == section.get("key") and item.get("selected", {}).get("work")
-    ]
+    expected_work = []
+    for section in work.get("sections", []):
+        selected = [item for item in items if item["section"] == section["key"] and item.get("selected", {}).get("work")]
+        if section["key"] == "teaching-resources":
+            selected.sort(key=lambda item: item["type"] != "educational-resource")
+        expected_work.extend(item["id"] for item in selected)
     if "/work/" in canonical_pages:
         compare_work_ids(
             "/work/", canonical_pages["/work/"].data_work_ids, expected_work, errors
@@ -715,7 +726,8 @@ def validate(site: Path) -> list[str]:
     # Verify rendered citation metadata and each record's own related links, not
     # merely their presence somewhere on the page. IDs must occur exactly once.
     records = {item["id"]: item for item in items + work.get("repositories", [])}
-    for route in ("/work/", "/publications/", "/cv/"):
+    topic_route = "/topics/hypercapnic-respiratory-failure/"
+    for route in ("/work/", topic_route, "/publications/", "/cv/"):
         if route not in canonical_pages:
             continue
         page_html = route_file(site, route).read_text(encoding="utf-8")
@@ -726,11 +738,15 @@ def validate(site: Path) -> list[str]:
             if not item:
                 continue
             rendered = normalized_text(fragment)
-            required = [item["title"], item["type"].replace("-", " ").capitalize()]
+            list_entry = route in {"/work/", topic_route}
+            type_label = item["type"].replace("-", " ").capitalize()
+            if list_entry and item["type"] == "abstract" and item.get("venue"):
+                type_label = "conference abstract"
+            required = [item["title"], type_label]
             required += [str(item[key]) for key in ("version", "date", "status") if item.get(key)]
             if item["type"] == "preprint":
                 required.append("Not peer reviewed")
-            if item.get("authors") and (route != "/work/" or item["type"] in {"abstract", "poster"}):
+            if item.get("authors") and (not list_entry or item["type"] in {"abstract", "poster"}):
                 required.append(item["authors"])
             for value in required:
                 if value not in rendered:
