@@ -27,9 +27,10 @@ class MetadataRefreshTest < Minitest::Test
       super({"NCBI_API_KEY" => "synthetic-secret"}, pause: ->(n) { @delays << n })
     end
     def transmit(_uri, _request)
-      status, delay, body = @responses.shift || raise("unexpected HTTP request")
+      status, delay, body, headers = @responses.shift || raise("unexpected HTTP request")
       result = Net::HTTPResponse::CODE_TO_OBJ.fetch(status).new("1.1", status, "")
       result["Retry-After"] = delay if delay
+      headers&.each { |key, value| result[key] = value }
       result.instance_variable_set(:@read, true)
       result.body = body
       result
@@ -45,6 +46,12 @@ class MetadataRefreshTest < Minitest::Test
     end
     assert_equal "HTTP 401", error.message
     assert_raises(MetadataRefresh::SourceError) { HTTPStub.new([["429","600",""]]).get("https://example.org") }
+    exhausted = HTTPStub.new([["403", nil, "", {"X-RateLimit-Remaining" => "0", "X-RateLimit-Reset" => (Time.now.to_i + 600).to_s}],
+                              ["200", nil, "{}"]])
+    assert_raises(MetadataRefresh::SourceError) { exhausted.get("https://api.github.com/repos/example/a") }
+    assert_raises(MetadataRefresh::SourceError) { exhausted.get("https://api.github.com/repos/example/b") }
+    assert_empty exhausted.delays
+    assert_equal({}, exhausted.get("https://api.crossref.org/works"))
   end
 
   def test_partial_harvest_preserves_cached_rows_and_marks_downstream_coverage

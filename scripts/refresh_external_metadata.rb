@@ -14,7 +14,6 @@ require_relative "metadata_reconciliation"
 
 module MetadataRefresh
   ROOT = File.expand_path("..", __dir__)
-  OUTPUT = File.join(ROOT, "_data/external")
   CONTACT = "brian.locke@hsc.utah.edu"
   SELF_REPOSITORY = "reblocke/reblocke.github.io"
   EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
@@ -34,6 +33,7 @@ module MetadataRefresh
     def initialize(env = ENV, pause: ->(seconds) { sleep(seconds) })
       @env = env
       @pause = pause
+      @limited_until = {}
     end
 
     def get(url, params = {}, headers = {}, xml: false)
@@ -71,6 +71,8 @@ module MetadataRefresh
     private
 
     def perform(uri, request)
+      until_time, limited_status = @limited_until[uri.host]
+      raise SourceError.new("HTTP #{limited_status} (rate limit)", limited_status) if until_time && until_time > Time.now
       request["User-Agent"] = "reblocke-academic-site/1.0 (mailto:#{CONTACT})"
       3.times do |attempt|
         begin
@@ -79,21 +81,13 @@ module MetadataRefresh
           return response.body if response.is_a?(Net::HTTPSuccess)
           status = response.code.to_i
           error = SourceError.new("HTTP #{status}", status)
-          retryable = status == 429 || status.between?(500, 599) || (status == 403 && response["X-RateLimit-Remaining"] == "0")
-          raise error unless retryable
-          retry_after = response["Retry-After"]
-          delay = if retry_after.to_s.match?(/\A\d+\z/)
-                    retry_after.to_i
-                  elsif retry_after
-                    begin
-                      [0, (Time.httpdate(retry_after) - Time.now).ceil].max
-                    rescue ArgumentError
-                      2**attempt
-                    end
-                  else
-                    2**attempt
-                  end
-          raise error if attempt == 2 || delay > 30
+          limited = status == 429 || (status == 403 && (response["X-RateLimit-Remaining"] == "0" || response["Retry-After"]))
+          raise error unless limited || status.between?(500, 599)
+          delay = retry_delay(response, 2**attempt)
+          if attempt == 2 || delay > 30
+            @limited_until[uri.host] = [Time.now + delay, status] if limited
+            raise error
+          end
         rescue Timeout::Error, SocketError, SystemCallError, IOError, OpenSSL::SSL::SSLError
           # Never include URLs, query strings, response bodies, or headers in reports.
           raise SourceError, "network request failed" if attempt == 2
@@ -101,6 +95,23 @@ module MetadataRefresh
         end
         @pause.call(delay)
       end
+    end
+
+    def retry_delay(response, fallback)
+      now = Time.now
+      delays = []
+      if response["X-RateLimit-Remaining"] == "0" && response["X-RateLimit-Reset"].to_s.match?(/\A\d+\z/)
+        delays << response["X-RateLimit-Reset"].to_i - now.to_i
+      end
+      value = response["Retry-After"]
+      if value.to_s.match?(/\A\d+\z/)
+        delays << value.to_i
+      elsif value
+        delays << (Time.httpdate(value) - now).ceil
+      end
+      [delays.max || fallback, 0].max
+    rescue ArgumentError
+      [delays.max || fallback, 0].max
     end
 
     def transmit(uri, request)
