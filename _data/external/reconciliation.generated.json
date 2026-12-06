@@ -291,44 +291,9 @@
       }
     }
   ],
-  "orcid_metadata_differences": [
-    {
-      "source": "ORCID",
-      "record": {
-        "put_code": 208336169,
-        "title": "Postacute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury: A Retrospective Analysis",
-        "type": "journal-article",
-        "year": 2026,
-        "doi": "10.1177/19433654261428406",
-        "pmid": null,
-        "url": "https://doi.org/10.1177/19433654261428406",
-        "last_modified": 1773402146650
-      },
-      "target_id": "doi:10.1177/19433654261428406",
-      "fields": [
-        {
-          "field": "title",
-          "canonical": "Post-Acute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury",
-          "source": "Postacute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury: A Retrospective Analysis"
-        }
-      ]
-    }
-  ],
+  "orcid_metadata_differences": [],
   "missing_canonical_fields": [],
-  "source_conflicts": [
-    {
-      "id": "doi:10.1177/19433654261428406",
-      "doi": "10.1177/19433654261428406",
-      "source": "Crossref",
-      "fields": [
-        {
-          "field": "title",
-          "source": "Postacute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury: A Retrospective Analysis",
-          "canonical": "Post-Acute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury"
-        }
-      ]
-    }
-  ],
+  "source_conflicts": [],
   "acknowledged_differences": [
     {
       "source": "ORCID",
@@ -406,6 +371,427 @@
       ]
     },
     {
+      "source": "ORCID",
+      "record": {
+        "put_code": 235397971,
+        "title": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
+        "type": "preprint",
+        "year": 2026,
+        "doi": "10.2196/preprints.118261",
+        "pmid": null,
+        "url": "https://doi.org/10.2196/preprints.118261",
+        "last_modified": 1796243770724
+      },
+      "target_id": "doi:10.2196/preprints.118261",
+      "id": "doi:10.2196/preprints.118261",
+      "doi": "10.2196/preprints.118261",
+      "fields": [
+        {
+          "field": "title",
+          "canonical": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
+          "source": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
+          "adjudication": {
+            "work_id": "doi:10.2196/preprints.118261",
+            "doi": "10.2196/preprints.118261",
+            "source": "ORCID",
+            "field": "title",
+            "canonical_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
+            "source_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
+            "source_put_code": 235397971,
+            "source_pmid": null,
+            "disposition": "accept_canonical",
+            "rationale": "JMIR gives the citation title without the suffix and identifies the work separately as a preprint.",
+            "evidence": "https://preprints.jmir.org/preprint/118261/",
+            "reviewed_on": "2026-12-06"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.chest.2023.07.3871",
+      "doi": "10.1016/j.chest.2023.07.3871",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "W. LOCKE, BRIAN; SCARPATO, BRITTANY; BLEDSOE, JOSEPH; KNOX, DANIEL; CONNER, KAREN; STODDARD, GREGORY; M. CIRULIS, MEGHAN; GRE ELLIOTT, C; DODSON, MARK W",
+          "canonical": "Locke BW, Scarpato B, Bledsoe J, Knox D, Conner K, Stoddard G, Cirulis MM, Elliott CG, Dodson MW",
+          "adjudication": {
+            "work_id": "doi:10.1016/j.chest.2023.07.3871",
+            "doi": "10.1016/j.chest.2023.07.3871",
+            "source": "Crossref",
+            "field": "authors",
+            "canonical_value": "Locke BW, Scarpato B, Bledsoe J, Knox D, Conner K, Stoddard G, Cirulis MM, Elliott CG, Dodson MW",
+            "source_value": "W. LOCKE, BRIAN; SCARPATO, BRITTANY; BLEDSOE, JOSEPH; KNOX, DANIEL; CONNER, KAREN; STODDARD, GREGORY; M. CIRULIS, MEGHAN; GRE ELLIOTT, C; DODSON, MARK W",
+            "disposition": "accept_canonical",
+            "rationale": "The issue prints BRIAN W. LOCKE, MEGHAN M. CIRULIS and C GRE ELLIOTT. The deposit includes parts of their given names in its family-name fields.",
+            "evidence": "https://journal.chestnet.org/issue/s0012369223x00026?pageStart=76",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1016/j.chest.2023.07.3976",
+      "doi": "10.1016/j.chest.2023.07.3976",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "authors",
+          "source": "FENGER, CASEY; BARKER, JAMES; CREVELING, POLLY; TANG, WILLIAM; FLIS, ALEXANDRA; PARK, KEVIN; ROSENBLUTH, JEFFREY; W. LOCKE, BRIAN; BROWN, JEANETTE P",
+          "canonical": "Fenger C, Barker J, Creveling P, Tang W, Flis A, Park K, Rosenbluth J, Locke BW, Brown JP",
+          "adjudication": {
+            "work_id": "doi:10.1016/j.chest.2023.07.3976",
+            "doi": "10.1016/j.chest.2023.07.3976",
+            "source": "Crossref",
+            "field": "authors",
+            "canonical_value": "Fenger C, Barker J, Creveling P, Tang W, Flis A, Park K, Rosenbluth J, Locke BW, Brown JP",
+            "source_value": "FENGER, CASEY; BARKER, JAMES; CREVELING, POLLY; TANG, WILLIAM; FLIS, ALEXANDRA; PARK, KEVIN; ROSENBLUTH, JEFFREY; W. LOCKE, BRIAN; BROWN, JEANETTE P",
+            "disposition": "accept_canonical",
+            "rationale": "The issue lists Brian W. Locke eighth. The deposit includes his middle initial in the family-name field.",
+            "evidence": "https://journal.chestnet.org/issue/s0012369223x00026?pageStart=78",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.1058",
+      "doi": "10.1093/ajrccm/aamag162.1058",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1093/ajrccm/aamag162.1058",
+            "doi": "10.1093/ajrccm/aamag162.1058",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.1058/8680759",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.2740",
+      "doi": "10.1093/ajrccm/aamag162.2740",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1093/ajrccm/aamag162.2740",
+            "doi": "10.1093/ajrccm/aamag162.2740",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.2740/8682524",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.4637",
+      "doi": "10.1093/ajrccm/aamag162.4637",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1093/ajrccm/aamag162.4637",
+            "doi": "10.1093/ajrccm/aamag162.4637",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.4637/8684371",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.4737",
+      "doi": "10.1093/ajrccm/aamag162.4737",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1093/ajrccm/aamag162.4737",
+            "doi": "10.1093/ajrccm/aamag162.4737",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.4737/8684677",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.6420",
+      "doi": "10.1093/ajrccm/aamag162.6420",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1093/ajrccm/aamag162.6420",
+            "doi": "10.1093/ajrccm/aamag162.6420",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.6420/8686811",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1093/ajrccm/aamag162.939",
+      "doi": "10.1093/ajrccm/aamag162.939",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1093/ajrccm/aamag162.939",
+            "doi": "10.1093/ajrccm/aamag162.939",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.939/8680845",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
+      "doi": "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "A69. SRN: CLINICAL AND PHYSIOLOGICAL INSIGHTS INTO THE MANAGEMENT OF SDB",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
+            "doi": "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "A69. SRN: CLINICAL AND PHYSIOLOGICAL INSIGHTS INTO THE MANAGEMENT OF SDB",
+            "disposition": "accept_canonical",
+            "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/201/Supplement_1/A2430/8573229",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
+      "doi": "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "A69. SRN: CLINICAL AND PHYSIOLOGICAL INSIGHTS INTO THE MANAGEMENT OF SDB",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
+            "doi": "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "A69. SRN: CLINICAL AND PHYSIOLOGICAL INSIGHTS INTO THE MANAGEMENT OF SDB",
+            "disposition": "accept_canonical",
+            "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/201/Supplement_1/A2439/8575679",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
+      "doi": "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "B43. ICU MANAGEMENT",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
+            "doi": "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "B43. ICU MANAGEMENT",
+            "disposition": "accept_canonical",
+            "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/205/Supplement_1/A2889/8486518",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
+      "doi": "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "C110. BRIDGING THE GAPS: SLEEP, NIV, PULMONARY DISEASE, AND COMORBIDITIES",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
+            "doi": "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "C110. BRIDGING THE GAPS: SLEEP, NIV, PULMONARY DISEASE, AND COMORBIDITIES",
+            "disposition": "accept_canonical",
+            "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/205/Supplement_1/A4996/8542850",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
+      "doi": "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "A36. SLEEP-RELATED HEALTH SERVICES RESEARCH",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
+            "doi": "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "A36. SLEEP-RELATED HEALTH SERVICES RESEARCH",
+            "disposition": "accept_canonical",
+            "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/207/Supplement_1/A1424/8545492",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
+      "doi": "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "D30. INTEGRATING OSA AND COMORBIDITIES FOR EFFECTIVE THERAPIES",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "doi:10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
+            "doi": "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "D30. INTEGRATING OSA AND COMORBIDITIES FOR EFFECTIVE THERAPIES",
+            "disposition": "accept_canonical",
+            "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/207/Supplement_1/A6495/8548525",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2024:bicarbonate-hypercapnia",
+      "doi": "10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "B108. BREATHE EASY: NAVIGATING THE WORLD OF VENTILATORY DISORDERS",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "abstract:ats:2024:bicarbonate-hypercapnia",
+            "doi": "10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "B108. BREATHE EASY: NAVIGATING THE WORLD OF VENTILATORY DISORDERS",
+            "disposition": "accept_canonical",
+            "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/209/Supplement_1/A4916/8477275",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2025:tcco2-performance",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a2683",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "abstract:ats:2025:tcco2-performance",
+            "doi": "10.1164/ajrccm.2025.211.abstracts.a2683",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/211/Supplement_1/A2683/8336395",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
       "id": "abstract:ats:2025:inpatient-emergency-leadership",
       "doi": "10.1164/ajrccm.2025.211.abstracts.a5624",
       "source": "Crossref",
@@ -428,369 +814,105 @@
           }
         }
       ]
+    },
+    {
+      "id": "abstract:ats:2025:asplenia-pulmonary-embolism",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a6391",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "abstract:ats:2025:asplenia-pulmonary-embolism",
+            "doi": "10.1164/ajrccm.2025.211.abstracts.a6391",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/211/Supplement_1/A6391/8337862",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "abstract:ats:2025:hypercapnia-evaluation-utah",
+      "doi": "10.1164/ajrccm.2025.211.abstracts.a7426",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "American Journal of Respiratory and Critical Care Medicine",
+          "canonical": "American Thoracic Society International Conference",
+          "adjudication": {
+            "work_id": "abstract:ats:2025:hypercapnia-evaluation-utah",
+            "doi": "10.1164/ajrccm.2025.211.abstracts.a7426",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "American Thoracic Society International Conference",
+            "source_value": "American Journal of Respiratory and Critical Care Medicine",
+            "disposition": "accept_canonical",
+            "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
+            "evidence": "https://academic.oup.com/ajrccm/article/211/Supplement_1/A7426/8337761",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.1183/13993003.congress-2026.pa5421",
+      "doi": "10.1183/13993003.congress-2026.pa5421",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "Clinical respiratory physiology, exercise and functional imaging",
+          "canonical": "ERS Congress; European Respiratory Journal 68(Suppl 70):PA5421",
+          "adjudication": {
+            "work_id": "doi:10.1183/13993003.congress-2026.pa5421",
+            "doi": "10.1183/13993003.congress-2026.pa5421",
+            "source": "Crossref",
+            "field": "venue",
+            "canonical_value": "ERS Congress; European Respiratory Journal 68(Suppl 70):PA5421",
+            "source_value": "Clinical respiratory physiology, exercise and functional imaging",
+            "disposition": "accept_canonical",
+            "rationale": "The ERS Congress proceedings place PA5421 in the named session. The citation identifies the congress and journal supplement.",
+            "evidence": "https://publications.ersnet.org/content/erj/68/suppl70/pa5421",
+            "reviewed_on": "2026-12-03"
+          }
+        }
+      ]
+    },
+    {
+      "id": "doi:10.2196/preprints.118261",
+      "doi": "10.2196/preprints.118261",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "title",
+          "source": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
+          "canonical": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
+          "adjudication": {
+            "work_id": "doi:10.2196/preprints.118261",
+            "doi": "10.2196/preprints.118261",
+            "source": "Crossref",
+            "field": "title",
+            "canonical_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
+            "source_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
+            "disposition": "accept_canonical",
+            "rationale": "JMIR gives the citation title without the suffix and identifies the work separately as a preprint.",
+            "evidence": "https://preprints.jmir.org/preprint/118261/",
+            "reviewed_on": "2026-12-06"
+          }
+        }
+      ]
     }
   ],
   "identifier_conflicts": [],
   "unmatched_source_records": [],
-  "adjudication_issues": [
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "abstract:ats:2024:bicarbonate-hypercapnia",
-        "doi": "10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "B108. BREATHE EASY: NAVIGATING THE WORLD OF VENTILATORY DISORDERS",
-        "disposition": "accept_canonical",
-        "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/209/Supplement_1/A4916/8477275",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "abstract:ats:2025:asplenia-pulmonary-embolism",
-        "doi": "10.1164/ajrccm.2025.211.abstracts.a6391",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/211/Supplement_1/A6391/8337862",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "abstract:ats:2025:hypercapnia-evaluation-utah",
-        "doi": "10.1164/ajrccm.2025.211.abstracts.a7426",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/211/Supplement_1/A7426/8337761",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "abstract:ats:2025:tcco2-performance",
-        "doi": "10.1164/ajrccm.2025.211.abstracts.a2683",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/211/Supplement_1/A2683/8336395",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1016/j.chest.2023.07.3871",
-        "doi": "10.1016/j.chest.2023.07.3871",
-        "source": "Crossref",
-        "field": "authors",
-        "canonical_value": "Locke BW, Scarpato B, Bledsoe J, Knox D, Conner K, Stoddard G, Cirulis MM, Elliott CG, Dodson MW",
-        "source_value": "W. LOCKE, BRIAN; SCARPATO, BRITTANY; BLEDSOE, JOSEPH; KNOX, DANIEL; CONNER, KAREN; STODDARD, GREGORY; M. CIRULIS, MEGHAN; GRE ELLIOTT, C; DODSON, MARK W",
-        "disposition": "accept_canonical",
-        "rationale": "The issue prints BRIAN W. LOCKE, MEGHAN M. CIRULIS and C GRE ELLIOTT. The deposit includes parts of their given names in its family-name fields.",
-        "evidence": "https://journal.chestnet.org/issue/s0012369223x00026?pageStart=76",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1016/j.chest.2023.07.3976",
-        "doi": "10.1016/j.chest.2023.07.3976",
-        "source": "Crossref",
-        "field": "authors",
-        "canonical_value": "Fenger C, Barker J, Creveling P, Tang W, Flis A, Park K, Rosenbluth J, Locke BW, Brown JP",
-        "source_value": "FENGER, CASEY; BARKER, JAMES; CREVELING, POLLY; TANG, WILLIAM; FLIS, ALEXANDRA; PARK, KEVIN; ROSENBLUTH, JEFFREY; W. LOCKE, BRIAN; BROWN, JEANETTE P",
-        "disposition": "accept_canonical",
-        "rationale": "The issue lists Brian W. Locke eighth. The deposit includes his middle initial in the family-name field.",
-        "evidence": "https://journal.chestnet.org/issue/s0012369223x00026?pageStart=78",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1093/ajrccm/aamag162.1058",
-        "doi": "10.1093/ajrccm/aamag162.1058",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.1058/8680759",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1093/ajrccm/aamag162.2740",
-        "doi": "10.1093/ajrccm/aamag162.2740",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.2740/8682524",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1093/ajrccm/aamag162.4637",
-        "doi": "10.1093/ajrccm/aamag162.4637",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.4637/8684371",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1093/ajrccm/aamag162.4737",
-        "doi": "10.1093/ajrccm/aamag162.4737",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.4737/8684677",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1093/ajrccm/aamag162.6420",
-        "doi": "10.1093/ajrccm/aamag162.6420",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.6420/8686811",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1093/ajrccm/aamag162.939",
-        "doi": "10.1093/ajrccm/aamag162.939",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "American Journal of Respiratory and Critical Care Medicine",
-        "disposition": "accept_canonical",
-        "rationale": "The ATS International Conference published this abstract in the AJRCCM supplement. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/212/Supplement_1/aamag162.939/8680845",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
-        "doi": "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "A69. SRN: CLINICAL AND PHYSIOLOGICAL INSIGHTS INTO THE MANAGEMENT OF SDB",
-        "disposition": "accept_canonical",
-        "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/201/Supplement_1/A2430/8573229",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
-        "doi": "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "A69. SRN: CLINICAL AND PHYSIOLOGICAL INSIGHTS INTO THE MANAGEMENT OF SDB",
-        "disposition": "accept_canonical",
-        "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/201/Supplement_1/A2439/8575679",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
-        "doi": "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "B43. ICU MANAGEMENT",
-        "disposition": "accept_canonical",
-        "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/205/Supplement_1/A2889/8486518",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
-        "doi": "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "C110. BRIDGING THE GAPS: SLEEP, NIV, PULMONARY DISEASE, AND COMORBIDITIES",
-        "disposition": "accept_canonical",
-        "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/205/Supplement_1/A4996/8542850",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
-        "doi": "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "A36. SLEEP-RELATED HEALTH SERVICES RESEARCH",
-        "disposition": "accept_canonical",
-        "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/207/Supplement_1/A1424/8545492",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
-        "doi": "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "American Thoracic Society International Conference",
-        "source_value": "D30. INTEGRATING OSA AND COMORBIDITIES FOR EFFECTIVE THERAPIES",
-        "disposition": "accept_canonical",
-        "rationale": "The proceedings identify the abstract under this ATS session. The citation identifies the meeting.",
-        "evidence": "https://academic.oup.com/ajrccm/article/207/Supplement_1/A6495/8548525",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.1183/13993003.congress-2026.pa5421",
-        "doi": "10.1183/13993003.congress-2026.pa5421",
-        "source": "Crossref",
-        "field": "venue",
-        "canonical_value": "ERS Congress; European Respiratory Journal 68(Suppl 70):PA5421",
-        "source_value": "Clinical respiratory physiology, exercise and functional imaging",
-        "disposition": "accept_canonical",
-        "rationale": "The ERS Congress proceedings place PA5421 in the named session. The citation identifies the congress and journal supplement.",
-        "evidence": "https://publications.ersnet.org/content/erj/68/suppl70/pa5421",
-        "reviewed_on": "2026-12-03"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.2196/preprints.118261",
-        "doi": "10.2196/preprints.118261",
-        "source": "Crossref",
-        "field": "title",
-        "canonical_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
-        "source_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
-        "disposition": "accept_canonical",
-        "rationale": "JMIR gives the citation title without the suffix and identifies the work separately as a preprint.",
-        "evidence": "https://preprints.jmir.org/preprint/118261/",
-        "reviewed_on": "2026-12-06"
-      }
-    },
-    {
-      "kind": "fields",
-      "status": "unused",
-      "reason": "source record unavailable",
-      "decision": {
-        "work_id": "doi:10.2196/preprints.118261",
-        "doi": "10.2196/preprints.118261",
-        "source": "ORCID",
-        "field": "title",
-        "canonical_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
-        "source_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
-        "source_put_code": 235397971,
-        "source_pmid": null,
-        "disposition": "accept_canonical",
-        "rationale": "JMIR gives the citation title without the suffix and identifies the work separately as a preprint.",
-        "evidence": "https://preprints.jmir.org/preprint/118261/",
-        "reviewed_on": "2026-12-06"
-      }
-    }
-  ]
+  "adjudication_issues": []
 }

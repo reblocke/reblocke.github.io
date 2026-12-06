@@ -1,22 +1,175 @@
 {
   "github": {
-    "added": [],
+    "added": [
+      "reblocke/obes-pop-attrib-fract-hypercap",
+      "reblocke/pap_rad_hmv",
+      "reblocke/single_vent_sim"
+    ],
     "removed": [],
-    "changed": []
+    "changed": [
+      "reblocke/AOM-and-Bari-Surg-for-OSA-SRMA",
+      "reblocke/Bari-CPAP",
+      "reblocke/CPAPOutcomes",
+      "reblocke/CSA",
+      "reblocke/CSA-CPAP-Prescribing",
+      "reblocke/CTPA-Dose-Response",
+      "reblocke/Hypercap-CC-NLP",
+      "reblocke/Hypercap-Case-Definitions",
+      "reblocke/Hypercap-Trial-Adverse-Events",
+      "reblocke/NHPI-OSA-Burden",
+      "reblocke/NRH-SCI-Vent",
+      "reblocke/Splenectomy-PE",
+      "reblocke/StateVetsHome",
+      "reblocke/TriNetXHypercapnia",
+      "reblocke/U-of-U-IM-Codes-and-Rapid-Responses",
+      "reblocke/VBG_interpreter",
+      "reblocke/abg-vbg-project",
+      "reblocke/ards-nlp",
+      "reblocke/clinical_talks",
+      "reblocke/code-seminar-analysis",
+      "reblocke/code-status-exploration",
+      "reblocke/compatibility-curve",
+      "reblocke/conf_curve_likelihood",
+      "reblocke/critical-effect-size",
+      "reblocke/dx_chat_entropy",
+      "reblocke/fellow_stats",
+      "reblocke/forensic_metascience",
+      "reblocke/git-workshop-whoami",
+      "reblocke/hickams-dictum",
+      "reblocke/intro_clin_research",
+      "reblocke/llm_estimate_lrs",
+      "reblocke/notebooks_dx_reasoning",
+      "reblocke/precision-guardrail-planner",
+      "reblocke/reblocke.github.io",
+      "reblocke/scientific-applet-template",
+      "reblocke/sodium_change",
+      "reblocke/sofa_resp_sim",
+      "reblocke/stata-codex-skills",
+      "reblocke/statistics_sandbox",
+      "reblocke/stewart-light",
+      "reblocke/tcco2-accuracy",
+      "reblocke/tele_crit_care",
+      "reblocke/trinetx-preprocessing",
+      "reblocke/type-s-m-calibrator",
+      "reblocke/vr_icu",
+      "reblocke/wald-inference-core",
+      "reblocke/wald-inference-tools",
+      "reblocke/wald-likelihood-support"
+    ]
   },
   "orcid": {
-    "added": [],
+    "added": [
+      223521532,
+      226585020,
+      226728951,
+      235397971
+    ],
     "removed": [],
-    "changed": []
+    "changed": [
+      208120514,
+      208336169
+    ]
   },
   "crossref": {
-    "added": [],
+    "added": [
+      "10.1007/978-3-032-17790-2_39",
+      "10.1016/j.chest.2023.07.3871",
+      "10.1016/j.chest.2023.07.3976",
+      "10.1016/j.chest.2024.06.149",
+      "10.1016/j.chest.2024.06.3377",
+      "10.1016/j.chest.2025.07.3877",
+      "10.1038/s41598-026-61766-2",
+      "10.1093/ajrccm/aamag162.1058",
+      "10.1093/ajrccm/aamag162.2740",
+      "10.1093/ajrccm/aamag162.4637",
+      "10.1093/ajrccm/aamag162.4737",
+      "10.1093/ajrccm/aamag162.6420",
+      "10.1093/ajrccm/aamag162.939",
+      "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2430",
+      "10.1164/ajrccm-conference.2020.201.1_meetingabstracts.a2439",
+      "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a2889",
+      "10.1164/ajrccm-conference.2022.205.1_meetingabstracts.a4996",
+      "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a1424",
+      "10.1164/ajrccm-conference.2023.207.1_meetingabstracts.a6495",
+      "10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916",
+      "10.1164/ajrccm.2025.211.abstracts.a2683",
+      "10.1164/ajrccm.2025.211.abstracts.a6391",
+      "10.1164/ajrccm.2025.211.abstracts.a7426",
+      "10.1183/13993003.congress-2026.pa5421",
+      "10.2196/preprints.118261",
+      "10.32873/unmc.dc.gmerj.8.1.004",
+      "10.55157/csd.di.2026.001",
+      "10.55157/csd.nnt.2026.001",
+      "10.55157/csr.di.2026.001",
+      "10.64898/2026.09.08.26362556",
+      "10.64898/2026.09.13.26362573"
+    ],
     "removed": [],
-    "changed": []
+    "changed": [
+      "10.1177/19433654261428406",
+      "10.64898/2026.04.19.26351213",
+      "10.64898/2026.07.03.26357242"
+    ]
   },
   "pubmed": {
-    "added": [],
+    "added": [
+      "37706444",
+      "39864505",
+      "40885535",
+      "42436230"
+    ],
     "removed": [],
-    "changed": []
-  }
+    "changed": [
+      "37987861",
+      "38342767",
+      "40094162",
+      "41276591",
+      "41472662",
+      "41778637",
+      "41823210",
+      "42078409",
+      "42109263"
+    ]
+  },
+  "sources": {
+    "github": {
+      "state": "complete",
+      "record_count": 51,
+      "issues": []
+    },
+    "orcid": {
+      "state": "complete",
+      "record_count": 40,
+      "issues": []
+    },
+    "crossref": {
+      "state": "complete",
+      "record_count": 59,
+      "issues": [],
+      "outside_coverage": [
+        {
+          "id": "10.48550/arxiv.2412.03427",
+          "registration_agency": "DataCite"
+        }
+      ]
+    },
+    "pubmed": {
+      "state": "complete",
+      "record_count": 13,
+      "issues": []
+    },
+    "discovery_pubmed": {
+      "state": "complete",
+      "record_count": 0,
+      "window_hits": 0,
+      "issues": []
+    },
+    "discovery_crossref": {
+      "state": "complete",
+      "record_count": 13,
+      "window_hits": 13,
+      "issues": []
+    }
+  },
+  "discovery_requested": true
 }
