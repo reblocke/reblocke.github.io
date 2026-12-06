@@ -4,19 +4,28 @@ on:
   schedule:
     - cron: "17 8 1 * *"
   workflow_dispatch:
+    inputs:
+      discover:
+        description: Search recent PubMed and Crossref records for manual review
+        required: false
+        type: boolean
+        default: false
 
 permissions:
+  actions: read
   contents: write
   pull-requests: write
 
+concurrency:
+  group: scholarly-metadata-refresh
+
 jobs:
   refresh:
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     env:
-      GITHUB_TOKEN: ${{ github.token }}
-      ORCID_CLIENT_ID: ${{ secrets.ORCID_CLIENT_ID }}
-      ORCID_CLIENT_SECRET: ${{ secrets.ORCID_CLIENT_SECRET }}
-      NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      BOT_BRANCH: automation/metadata-refresh
     steps:
       - uses: actions/checkout@v7
         with:
@@ -25,41 +34,141 @@ jobs:
         with:
           ruby-version: "3.3.12"
           bundler-cache: true
-      - name: Refresh and validate
-        run: |
-          bundle exec ruby scripts/refresh_external_metadata.rb
-          bundle exec ruby scripts/generate_indexes.rb --write
-          bin/check
-      - name: Create or update the review pull request
+      - name: Read the previous review head
+        id: prior
         shell: bash
         run: |
           set -euo pipefail
-          branch="automation/metadata-refresh"
-          existing="$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')"
-          if git diff --quiet; then
-            echo "No metadata changes."
-            if [[ -n "$existing" ]]; then
-              gh pr close "$existing" --comment "Closing automatically because the latest validated refresh produces no changes relative to master."
+          number="$(gh pr list --base master --head "$BOT_BRANCH" --state open --json number,isCrossRepository --jq '[.[] | select(.isCrossRepository == false)][0].number // empty')"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+          pending="$(git ls-remote --heads origin "refs/heads/$BOT_BRANCH" | cut -f1)"
+          echo "sha=$pending" >> "$GITHUB_OUTPUT"
+          if [[ -n "$number" ]]; then
+            test -n "$pending"
+            git fetch origin "$pending"
+            # Carry forward the opt-in inbox between runs. Stop on divergent edits
+            # to this generated inbox so neither review history is overwritten.
+            file=_data/external/discovery.generated.json
+            base="$(git merge-base HEAD "$pending")"
+            if ! git diff --quiet "$base" "$pending" -- "$file"; then
+              if ! git diff --quiet "$base" HEAD -- "$file" && ! git diff --quiet HEAD "$pending" -- "$file"; then
+                echo "Discovery history has diverged between master and the review head." >&2
+                exit 1
+              fi
+              git show "$pending:$file" > "$file"
+            fi
+          fi
+      - name: Refresh and validate
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          ORCID_CLIENT_ID: ${{ secrets.ORCID_CLIENT_ID }}
+          ORCID_CLIENT_SECRET: ${{ secrets.ORCID_CLIENT_SECRET }}
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
+          DISCOVER: ${{ (github.event_name == 'workflow_dispatch' && inputs.discover) || (github.event_name == 'schedule' && vars.MONTHLY_METADATA_DISCOVERY == 'true') }}
+          JEKYLL_ENV: production
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$DISCOVER" == "true" ]]; then
+            # Re-running a partial hosted attempt must cover the same dates even
+            # when its retained review head predates the first discovery inbox.
+            through="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at[:10]')"
+            args+=(--discover --through "$through")
+          fi
+          bundle exec ruby scripts/refresh_external_metadata.rb "${args[@]}"
+          bundle exec ruby scripts/generate_indexes.rb --write
+          bin/check
+      - name: Preserve the validated review reports for this run
+        uses: actions/upload-artifact@v4
+        with:
+          name: scholarly-metadata-review
+          path: |
+            _data/external/*.generated.json
+          if-no-files-found: error
+      - name: Create or update the review pull request
+        shell: bash
+        env:
+          EXISTING: ${{ steps.prior.outputs.number }}
+          PREVIOUS: ${{ steps.prior.outputs.sha }}
+        run: |
+          set -euo pipefail
+          summary=_data/external/refresh_summary.generated.json
+          report=_data/external/reconciliation.generated.json
+          body="$RUNNER_TEMP/metadata-pr.md"
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          changes=(_data/external/{github_repositories,orcid_works,crossref_works,pubmed_works,refresh_summary,reconciliation}.generated.json
+            _data/generated/{work,research_repositories}.json llms.txt research-repositories.{csv,json} _generated_routes)
+          if [[ -f _data/external/discovery.generated.json ]]; then changes+=(_data/external/discovery.generated.json); fi
+          git add -A -- "${changes[@]}"
+          if ! git diff --quiet || [[ -n "$(git ls-files --others --exclude-standard)" ]]; then
+            echo "Refresh modified files outside generated outputs." >&2
+            exit 1
+          fi
+          incomplete="$(jq -er '[.sources[] | select(.state != "complete")] | length' "$summary")"
+          {
+            echo "## Scholarly metadata review"
+            echo
+            if [[ -n "$EXISTING" && "$incomplete" != 0 ]]; then
+              echo "The latest refresh from master had incomplete inputs. Counts below describe the attempted refresh. The existing review head was retained."
+            elif [[ "$incomplete" != 0 ]]; then
+              echo "The latest refresh had incomplete inputs. The source table identifies the incomplete evidence in this review."
+            else
+              echo "The monthly source records and reconciliation outputs are ready for review."
+            fi
+            echo
+            echo '| Source | Records | Status | Reported problems |'
+            echo '| --- | ---: | --- | ---: |'
+            jq -r '.sources | to_entries[] | "| \(.key) | \(.value.record_count) | \(.value.state) | \(.value.issues | length) |"' "$summary"
+            echo
+            jq -r '"ORCID candidates: \(.orcid_candidates | length), including \(.possible_matches | length) with possible matches. Explicit ORCID matches: \(.orcid_matches | length). Identifier-matched ORCID records with metadata differences: \(.orcid_metadata_differences | length).",
+              "Unresolved source conflicts: \(.source_conflicts | length) records, \([.source_conflicts[].fields[]] | length) fields. Acknowledged differences: \([.acknowledged_differences[].fields[]] | length) fields.",
+              "Missing fields: \([.missing_canonical_fields[].fields[]] | length). Identifier conflicts: \(.identifier_conflicts | length). Adjudications requiring review: \(.adjudication_issues | length)."' "$report"
+            if [[ -f _data/external/discovery.generated.json ]]; then
+              echo
+              jq -r '"Discovery inbox (source records): \([.records[] | select(.review_status == "candidate")] | length) candidates, \([.records[] | select(.review_status == "conflicting identifiers")] | length) conflicting identifiers, \([.records[] | select(.review_status == "represented identifier")] | length) represented."' _data/external/discovery.generated.json
+              jq -r '. as $inbox | .windows | to_entries[] |
+                .key as $s | .value as $w | [$inbox.records[] | select(.source == $s)] as $rows |
+                "- \($s) (\($w.date_basis)), \($w.from) through \($w.through): \($inbox.sources[$s].window_hits) window hits. Saved checkpoint: \($w.last_complete_through // "none"). Inbox: \([$rows[] | select(.review_status == "candidate")] | length) candidates, \([$rows[] | select(.review_status == "conflicting identifiers")] | length) conflicting identifiers, \([$rows[] | select(.review_status == "represented identifier")] | length) represented."' _data/external/discovery.generated.json
+            fi
+            echo
+            jq -r 'if .discovery_requested then "Independent searches ran in this refresh." else "Independent searches were disabled for this run." end' "$summary"
+            echo
+            echo "The [refresh run]($run) completed the production site build and bin/check on outputs derived from master commit \`$GITHUB_SHA\`. See the PR checks for validation of the pushed head."
+            if [[ -n "$EXISTING" ]]; then
+              echo
+              echo "[Previous review head]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/commit/$PREVIOUS) · [Review history]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/pull/$EXISTING)"
+            fi
+          } > "$body"
+          if [[ -n "$EXISTING" ]]; then
+            actual="$(gh pr view "$EXISTING" --json headRefOid,headRefName,isCrossRepository,state --jq 'select(.state == "OPEN" and .isCrossRepository == false and .headRefName == "automation/metadata-refresh") | .headRefOid')"
+            if [[ "$actual" != "$PREVIOUS" ]]; then
+              echo "Review head changed during validation; preserving the newer review." >&2
+              exit 1
+            fi
+          fi
+          if [[ -n "$EXISTING" && "$incomplete" != 0 ]]; then
+            # The run artifact preserves this attempt when master has older inputs.
+            jq '{sources, discovery_requested}' "$summary"
+            gh pr edit "$EXISTING" --body-file "$body"
+            gh pr comment "$EXISTING" --body "Incomplete inputs in [this refresh]($run). Retained prior review head \`$PREVIOUS\`."
+            exit 0
+          fi
+          if git diff --cached --quiet; then
+            if [[ -n "$EXISTING" ]]; then
+              gh pr close "$EXISTING" --comment "The [validated refresh]($run) produced no change relative to the current master."
             fi
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin "$branch:refs/remotes/origin/$branch" || true
-          git switch -C "$branch"
-          git add _data/external _data/generated _generated_routes llms.txt research-repositories.json research-repositories.csv
+          git switch -C "$BOT_BRANCH"
           git commit -m "Refresh external scholarly metadata"
-          git push --force-with-lease origin "$branch"
-          summary="$(jq . _data/external/refresh_summary.generated.json)"
-          body="Automated review-gated refresh from GitHub, ORCID, Crossref, and PubMed. The workflow regenerated the static indexes and completed bin/check before opening this PR. Review reconciliation.generated.json for candidate or conflicting works.
-
-          Metadata changes:
-
-          \`\`\`json
-          $summary
-          \`\`\`"
-          if [[ -z "$existing" ]]; then
-            gh pr create --base master --head "$branch" --title "Refresh external scholarly metadata" --body "$body"
+          git push --force-with-lease="refs/heads/$BOT_BRANCH:$PREVIOUS" origin "HEAD:refs/heads/$BOT_BRANCH"
+          if [[ -n "$EXISTING" ]]; then
+            gh pr edit "$EXISTING" --body-file "$body"
+            gh pr comment "$EXISTING" --body "Updated to \`$(git rev-parse HEAD)\` from the [validated refresh]($run)."
           else
-            gh pr comment "$existing" --body "$body"
+            gh pr create --base master --head "$BOT_BRANCH" --title "Refresh external scholarly metadata" --body-file "$body"
           fi

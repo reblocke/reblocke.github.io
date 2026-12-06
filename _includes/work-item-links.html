@@ -2,7 +2,8 @@
 {% assign linked_work = site.data.generated.work %}
 {% if linked_item.doi %}<a href="https://doi.org/{{ linked_item.doi }}">doi:{{ linked_item.doi }}</a>{% endif %}
 {% if linked_item.pmid %}<a href="https://pubmed.ncbi.nlm.nih.gov/{{ linked_item.pmid }}/">PubMed</a>{% endif %}
-{% if linked_item.url %}<a href="{{ linked_item.url }}">{% if linked_item.type == "educational-resource" %}Text companion{% else %}Source record{% endif %}</a>{% endif %}
+{% if linked_item.url %}<a href="{{ linked_item.url }}">{% if linked_item.type == "educational-resource" %}Text companion{% elsif linked_item.type == "poster" %}Poster archive{% else %}Source record{% endif %}</a>{% endif %}
+{% if linked_item.registration_url %}<a href="{{ linked_item.registration_url }}">Trial registration</a>{% endif %}
 {% for related_id in linked_item.related_ids %}
   {% assign related_repo = linked_work.repositories | where: "id", related_id | first %}
   {% assign related_product = linked_work.items | where: "id", related_id | first %}

@@ -2,6 +2,9 @@
 <article class="work-item" data-work-id="{{ item.id | escape }}">
   <p class="item-meta">{{ item.year }} · {% include work-item-meta.html item=item %}</p>
   <h3>{{ item.title }}</h3>
+  {% if item.type == "abstract" or item.type == "poster" %}
+    {% if item.authors %}<p>{{ item.authors }}</p>{% endif %}
+  {% endif %}
   {% if item.summary %}<p class="prose">{{ item.summary }}</p>{% endif %}
   <p class="item-links">
     {% include work-item-links.html item=item %}

@@ -180,6 +180,21 @@ def mutations() -> list[Mutation]:
             lambda site: replace_once(route_file(site, "/cv/"), "Datasets and analysis resources", "Other outputs"),
         ),
         Mutation(
+            "conference-author-order",
+            "/cv/ abstract:chest:2024:icu-virtual-reality missing citation metadata",
+            lambda site: replace_once(route_file(site, "/cv/"), "Reategui Rivera C, Tsai TY", "Tsai TY, Reategui Rivera C"),
+        ),
+        Mutation(
+            "sgim-byline",
+            "/work/ abstract:sgim:2020:chief-resident-journal-club missing citation metadata",
+            lambda site: replace_once(route_file(site, "/work/"), "Wright J, Anton M, Raaum S", "Wright J, Raaum S"),
+        ),
+        Mutation(
+            "ascend-registration-link",
+            "missing related/citation link https://clinicaltrials.gov/study/NCT07804095",
+            lambda site: replace_once(route_file(site, "/publications/"), "https://clinicaltrials.gov/study/NCT07804095", "#"),
+        ),
+        Mutation(
             "preprint-status",
             "missing citation metadata: Not peer reviewed",
             lambda site: replace_once(route_file(site, "/publications/"), "Not peer reviewed", "Peer reviewed"),

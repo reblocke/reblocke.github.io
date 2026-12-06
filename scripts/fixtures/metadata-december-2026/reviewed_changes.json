@@ -1,0 +1,56 @@
+[
+  {
+    "id": "doi:10.2196/preprints.118261",
+    "type": "preprint",
+    "doi": "10.2196/preprints.118261",
+    "title": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
+    "authors": "Locke B, Kamerath J, Khalaf H, Moore A, Wagenseller D, Collingridge D, Sharma R, Horton M, Gupta R, Smith G, Minick KI, Brown SM",
+    "year": 2026,
+    "venue": "JMIR Preprints"
+  },
+  {
+    "id": "abstract:chest:2025:tcco2-sensor-performance",
+    "authors": "Anderson-Bell D, Locke BW"
+  },
+  {
+    "id": "abstract:ats:2025:hypercapnia-evaluation-utah",
+    "authors": "Locke BW, Madsen M, Gibson M, Brown SM, Peltan ID"
+  },
+  {
+    "id": "abstract:ats:2025:asplenia-pulmonary-embolism",
+    "title": "Central Versus Peripheral Location of Pulmonary Embolism in Asplenic Patients: Implications for Chronic Thromboembolic Pulmonary Hypertension (CTEPH) Development",
+    "authors": "White D, Raif KE, Locke BW, Dodson MW"
+  },
+  {
+    "id": "abstract:ats:2025:inpatient-emergency-leadership",
+    "title": "Enhancing Intern Leadership of Inpatient Emergencies: Evaluating the Impact of a Seminar Addressing Team Dynamics",
+    "authors": "Ryden AG, Krauspe E, Patel S, Wayne R, Davis M, Locke BW"
+  },
+  {
+    "id": "abstract:ats:2025:tcco2-performance",
+    "title": "In Silico Estimation of the Performance of Transcutaneous CO₂ Sensors for Detecting Hypercapnia in Newly Admitted Inpatients",
+    "authors": "Anderson-Bell D, Locke BW, Gouripeddi R, Richards W"
+  },
+  {
+    "id": "abstract:chest:2024:hypercapnia-adverse-events",
+    "authors": "Anderson-Bell D, Locke BW"
+  },
+  {
+    "id": "abstract:chest:2024:icu-virtual-reality",
+    "title": "A low research-burden study to assess feasibility and interest in immersive virtual reality in the intensive care unit",
+    "authors": "Locke BW, Reategui Rivera C, Tsai TY, Gabriel A, Finkelstein J"
+  },
+  {
+    "id": "abstract:ats:2024:bicarbonate-hypercapnia",
+    "title": "Determinants of the Performance of Serum Bicarbonate for Identification of Hypercapnia from Health Record Data",
+    "authors": "Locke BW, Richards W, Brown JP, Gouripeddi R, Sundar KM"
+  },
+  {
+    "id": "abstract:sgim:2020:chief-resident-journal-club",
+    "type": "abstract",
+    "title": "Learner Perceptions of a Novel Approach to Chief Resident-Led Journal Club in the Era of Clinical Practice Guidelines",
+    "authors": "Locke BW, Wright J, Anton M, Raaum S, Milne C",
+    "year": 2020,
+    "venue": "Society of General Internal Medicine Annual Meeting"
+  }
+]
