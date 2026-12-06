@@ -165,6 +165,22 @@ single = replay.call(identities: [], orcid: [simple_variant])
 assert(single["identifier_conflicts"].empty?, "ORCID title formatting and date basis became a compound contradiction")
 assert(single["orcid_metadata_differences"].first["fields"] == [{"field" => "year", "canonical" => 2025, "source" => 2021}], "one-field ORCID observation disappeared")
 
+orcid_field = decision.merge("source" => "ORCID", "field" => "year", "canonical_value" => 2025,
+                             "source_value" => 2021, "source_put_code" => 20, "source_pmid" => nil)
+review = ->(observed, curated = item) {
+  replay.call(items: [curated, other], crossref: [], fields: [orcid_field], orcid: [observed], identities: [])
+}
+confirmed = review.call(simple_variant)
+assert(confirmed["acknowledged_differences"].first&.dig("record") == simple_variant &&
+  confirmed["orcid_metadata_differences"].empty? && confirmed["adjudication_issues"].empty?, "exact ORCID field decision failed")
+[["year", 2020], ["put_code", 21], ["pmid", "101"], ["doi", other["doi"]], ["title", "different work"]].each do |k, v|
+  stale = review.call(simple_variant.merge(k => v))
+  assert(stale["acknowledged_differences"].empty? && !stale["adjudication_issues"].empty?, "changed ORCID #{k} inherited decision")
+end
+assert(review.call(simple_variant, item.merge("year" => 2026))["acknowledged_differences"].empty?, "changed canonical year inherited decision")
+collision = review.call(simple_variant.merge("pmid" => other["pmid"]))
+assert(collision["acknowledged_differences"].empty? && !collision["identifier_conflicts"].empty?, "ORCID rule hid identity collision")
+
 journal = item.merge("venue" => "Clin Infect Dis")
 pm = {"pmid" => "101", "doi" => item["doi"], "title" => item["title"], "venue" => "Clinical Infectious Diseases",
       "venue_abbreviation" => "Clin Infect Dis", "pubdate" => "2026 Jan", "epubdate" => "2025 Sep 16"}

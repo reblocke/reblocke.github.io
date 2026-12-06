@@ -113,6 +113,7 @@ module MetadataRefresh
 
     def crossref(from)
       filter = "orcid:#{@orcid},from-index-date:#{from.iso8601},until-index-date:#{@today.iso8601}"
+      expected_total = nil
       cursor = "*"
       count = 0
       loop do
@@ -120,6 +121,8 @@ module MetadataRefresh
         data = MetadataRefresh.object(@client.get("https://api.crossref.org/works", params).fetch("message"))
         total = data.fetch("total-results")
         raise SourceError, "invalid Crossref search count" unless total.is_a?(Integer) && total >= 0
+        expected_total ||= total
+        raise SourceError, "Crossref result count changed during pagination" unless total == expected_total
         items = MetadataRefresh.array(data.fetch("items"))
         raise SourceError, "inconsistent Crossref page size" if items.size > PAGE || count + items.size > total
         items.each do |w|
@@ -174,6 +177,7 @@ module MetadataRefresh
     end
 
     def annotate(records)
+      competing = MetadataReconciliation.competing_pubmed_ids(records.select { |row| row["source"] == "pubmed" })
       indexed = Hash.new { |h, k| h[k] = [] }
       records.each do |row|
         %w[doi pmid].each { |k| indexed[[k, row[k]]] << "#{row['source']}:#{row['source_id']}" unless row[k].to_s.empty? }
@@ -191,7 +195,10 @@ module MetadataRefresh
         end
         targets = canonical.uniq.sort
         row["canonical_targets"] = targets
-        row["review_status"] = if row.fetch("observed_dois", []).size > 1 then "conflicting identifiers"
+        row.delete("competing_pmids")
+        pmids = competing[MetadataReconciliation.normalize_doi(row["doi"])]
+        row["competing_pmids"] = pmids if pmids
+        row["review_status"] = if pmids || row.fetch("observed_dois", []).size > 1 then "conflicting identifiers"
                                elsif targets.empty? then "candidate"
                                elsif targets.size > 1 then "conflicting identifiers"
                                else

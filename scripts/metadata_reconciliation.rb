@@ -209,11 +209,18 @@ module MetadataReconciliation
     end
   end
 
+  def competing_pubmed_ids(records)
+    records.group_by { |r| normalize_doi(r["doi"]) }.reject { |doi, _| doi.empty? }
+      .transform_values { |rows| rows.map { |r| normalize_pmid(r["pmid"]) }.reject(&:empty?).uniq.sort }
+      .select { |_, ids| ids.size > 1 }
+  end
+
   def build(work:, orcid_records:, crossref_records:, pubmed_records: [], cv: {}, adjudications: {})
     items = Array(work["items"]).map { |w| w.merge("target_kind" => "work") }
     repos = Array(work["repositories"]).map { |w| w.merge("target_kind" => "repository") }
     targets = items + repos + education_targets(cv)
     sources = {"ORCID" => Array(orcid_records), "Crossref" => Array(crossref_records), "PubMed" => Array(pubmed_records)}
+    competing = competing_pubmed_ids(sources.fetch("PubMed"))
     rules = Adjudications.new(adjudications, targets, sources)
     keys = %w[orcid_candidates possible_matches orcid_matches orcid_metadata_differences missing_canonical_fields source_conflicts acknowledged_differences identifier_conflicts unmatched_source_records]
     report = keys.to_h { |key| [key, []] }
@@ -224,6 +231,9 @@ module MetadataReconciliation
         primary_id = key == "put_code" ? record[key].to_s : identifier(record, key)
         target, reason, evidence = resolve_identity(record, targets)
         reason = "duplicate source record" if !primary_id.empty? && grouped.fetch(primary_id).size > 1
+        if source == "PubMed" && (pmids = competing[normalize_doi(record["doi"])])
+          reason = "distinct PubMed identifiers share a DOI"
+        end
         if source == "ORCID" && !(record["put_code"].is_a?(Integer) && record["put_code"].positive?)
           reason = "missing or invalid ORCID put code"
         end
@@ -236,11 +246,23 @@ module MetadataReconciliation
             reason ||= "both title and year disagree with the identifier match"
             evidence = [target.slice("id", "doi", "pmid", "title", "year", "type")]
           elsif !differences.empty?
-            report["orcid_metadata_differences"] << {"source" => source, "record" => record, "target_id" => target["id"], "fields" => differences}
+            base = {"source" => source, "record" => record, "target_id" => target["id"]}
+            accepted, unresolved = differences.partition do |difference|
+              rule = rules.field(source, target, difference["field"], record["put_code"])
+              if rule && !reason && (!rules.mapped_code?(record["put_code"]) || rules.orcids.key?(record["put_code"]))
+                difference["adjudication"] = rules.use(rule)
+              end
+            end
+            unless accepted.empty?
+              report["acknowledged_differences"] << base.merge("id" => target["id"], "doi" => normalize_doi(target["doi"]), "fields" => accepted)
+            end
+            report["orcid_metadata_differences"] << base.merge("fields" => unresolved) unless unresolved.empty?
           end
         end
         if reason
-          report["identifier_conflicts"] << {"source" => source, "record" => record, "targets" => evidence, "reason" => reason}
+          conflict = {"source" => source, "record" => record, "targets" => evidence, "reason" => reason}
+          conflict["competing_pmids"] = pmids if source == "PubMed" && pmids
+          report["identifier_conflicts"] << conflict
         end
         if source == "ORCID"
           code = record["put_code"]

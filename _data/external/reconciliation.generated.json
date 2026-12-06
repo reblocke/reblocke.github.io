@@ -295,48 +295,6 @@
     {
       "source": "ORCID",
       "record": {
-        "put_code": 141379455,
-        "title": "What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?",
-        "type": "conference-abstract",
-        "year": 2023,
-        "doi": "10.1093/sleep/zsad077.0930",
-        "pmid": null,
-        "url": "https://doi.org/10.1093/sleep/zsad077.0930",
-        "last_modified": 1726589877784
-      },
-      "target_id": "doi:10.1093/sleep/zsad077.0930",
-      "fields": [
-        {
-          "field": "title",
-          "canonical": "0930 What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?",
-          "source": "What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?"
-        }
-      ]
-    },
-    {
-      "source": "ORCID",
-      "record": {
-        "put_code": 203326186,
-        "title": "Splenectomy Increases CTEPH Risk and Modifies Clinical Features of Acute Pulmonary Embolism.",
-        "type": "journal-article",
-        "year": 2025,
-        "doi": "10.1002/pul2.70231",
-        "pmid": "41472662",
-        "url": "https://europepmc.org/articles/PMC12745883",
-        "last_modified": 1769134894640
-      },
-      "target_id": "doi:10.1002/pul2.70231",
-      "fields": [
-        {
-          "field": "year",
-          "canonical": 2026,
-          "source": 2025
-        }
-      ]
-    },
-    {
-      "source": "ORCID",
-      "record": {
         "put_code": 208336169,
         "title": "Postacute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury: A Retrospective Analysis",
         "type": "journal-article",
@@ -372,6 +330,81 @@
     }
   ],
   "acknowledged_differences": [
+    {
+      "source": "ORCID",
+      "record": {
+        "put_code": 141379455,
+        "title": "What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?",
+        "type": "conference-abstract",
+        "year": 2023,
+        "doi": "10.1093/sleep/zsad077.0930",
+        "pmid": null,
+        "url": "https://doi.org/10.1093/sleep/zsad077.0930",
+        "last_modified": 1726589877784
+      },
+      "target_id": "doi:10.1093/sleep/zsad077.0930",
+      "id": "doi:10.1093/sleep/zsad077.0930",
+      "doi": "10.1093/sleep/zsad077.0930",
+      "fields": [
+        {
+          "field": "title",
+          "canonical": "0930 What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?",
+          "source": "What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?",
+          "adjudication": {
+            "work_id": "doi:10.1093/sleep/zsad077.0930",
+            "doi": "10.1093/sleep/zsad077.0930",
+            "source": "ORCID",
+            "field": "title",
+            "canonical_value": "0930 What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?",
+            "source_value": "What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?",
+            "source_put_code": 141379455,
+            "source_pmid": null,
+            "disposition": "accept_canonical",
+            "rationale": "The published abstract title starts with the abstract number 0930.",
+            "evidence": "https://academic.oup.com/sleep/article/46/Supplement_1/A410/7182218",
+            "reviewed_on": "2026-12-06"
+          }
+        }
+      ]
+    },
+    {
+      "source": "ORCID",
+      "record": {
+        "put_code": 203326186,
+        "title": "Splenectomy Increases CTEPH Risk and Modifies Clinical Features of Acute Pulmonary Embolism.",
+        "type": "journal-article",
+        "year": 2025,
+        "doi": "10.1002/pul2.70231",
+        "pmid": "41472662",
+        "url": "https://europepmc.org/articles/PMC12745883",
+        "last_modified": 1769134894640
+      },
+      "target_id": "doi:10.1002/pul2.70231",
+      "id": "doi:10.1002/pul2.70231",
+      "doi": "10.1002/pul2.70231",
+      "fields": [
+        {
+          "field": "year",
+          "canonical": 2026,
+          "source": 2025,
+          "adjudication": {
+            "work_id": "doi:10.1002/pul2.70231",
+            "doi": "10.1002/pul2.70231",
+            "source": "ORCID",
+            "field": "year",
+            "canonical_value": 2026,
+            "source_value": 2025,
+            "canonical_pmid": "41472662",
+            "source_put_code": 203326186,
+            "source_pmid": "41472662",
+            "disposition": "accept_canonical",
+            "rationale": "The article appeared online on December 29, 2025. The citation uses its January 2026 issue year.",
+            "evidence": "https://pubmed.ncbi.nlm.nih.gov/41472662/",
+            "reviewed_on": "2026-12-06"
+          }
+        }
+      ]
+    },
     {
       "id": "abstract:ats:2025:inpatient-emergency-leadership",
       "doi": "10.1164/ajrccm.2025.211.abstracts.a5624",
@@ -721,6 +754,42 @@
         "rationale": "The ERS Congress proceedings place PA5421 in the named session. The citation identifies the congress and journal supplement.",
         "evidence": "https://publications.ersnet.org/content/erj/68/suppl70/pa5421",
         "reviewed_on": "2026-12-03"
+      }
+    },
+    {
+      "kind": "fields",
+      "status": "unused",
+      "reason": "source record unavailable",
+      "decision": {
+        "work_id": "doi:10.2196/preprints.118261",
+        "doi": "10.2196/preprints.118261",
+        "source": "Crossref",
+        "field": "title",
+        "canonical_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
+        "source_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
+        "disposition": "accept_canonical",
+        "rationale": "JMIR gives the citation title without the suffix and identifies the work separately as a preprint.",
+        "evidence": "https://preprints.jmir.org/preprint/118261/",
+        "reviewed_on": "2026-12-06"
+      }
+    },
+    {
+      "kind": "fields",
+      "status": "unused",
+      "reason": "source record unavailable",
+      "decision": {
+        "work_id": "doi:10.2196/preprints.118261",
+        "doi": "10.2196/preprints.118261",
+        "source": "ORCID",
+        "field": "title",
+        "canonical_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial",
+        "source_value": "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)",
+        "source_put_code": 235397971,
+        "source_pmid": null,
+        "disposition": "accept_canonical",
+        "rationale": "JMIR gives the citation title without the suffix and identifies the work separately as a preprint.",
+        "evidence": "https://preprints.jmir.org/preprint/118261/",
+        "reviewed_on": "2026-12-06"
       }
     }
   ]
