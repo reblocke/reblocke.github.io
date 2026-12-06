@@ -11,7 +11,7 @@ schema_type: "CollectionPage"
   <header class="page-header prose">
     <h1>Hypercapnic Respiratory Failure and Respiratory Measurement</h1>
     <p>{{ topic.description | default: page.description }}</p>
-    <p>This collection brings together the related papers, abstracts, code, and supporting resources in their canonical publication order. Browse <a href="/publications/">all publications</a> or return to <a href="/work/">selected work</a>.</p>
+    <p>See <a href="/publications/">Publications</a> for papers and preprints on other subjects, the <a href="/cv/#presentations">CV for conference abstracts and posters</a>, or <a href="/work/">Work</a> for selected projects and teaching materials.</p>
   </header>
 
   <section class="work-section" aria-labelledby="topic-publications-heading">

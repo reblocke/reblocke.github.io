@@ -1,7 +1,20 @@
 {% assign item = include.item %}
-<article class="featured-work">
+<article class="featured-work" data-work-id="{{ item.id | escape }}">
   <p class="item-meta">{{ item.year }} · {{ item.type | replace: '-', ' ' | capitalize }}</p>
   <h3>{{ item.title }}</h3>
+  {% if item.authors %}
+    {% assign authors = item.authors | split: ", " %}
+    <p class="featured-byline">
+      {%- for author in authors -%}
+        {%- if author == site.data.person.citation_name -%}
+          <strong>{{ author | escape }}</strong>
+        {%- else -%}
+          {{ author | escape }}
+        {%- endif -%}
+        {%- unless forloop.last %}, {% endunless -%}
+      {%- endfor -%}
+    </p>
+  {% endif %}
   {% if item.summary %}<p>{{ item.summary }}</p>{% endif %}
   <p class="item-links">
     {% if item.doi %}<a href="https://doi.org/{{ item.doi }}">Paper</a>{% endif %}

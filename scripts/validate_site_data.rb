@@ -31,6 +31,7 @@ EXPECTED_TOPIC = {
 EXPECTED_TOPIC_ITEM_IDS = [
   "doi:10.1016/j.chest.2025.08.002",
   "doi:10.64898/2026.07.03.26357242",
+  "doi:10.1007/978-3-031-66538-7_4",
   "doi:10.1111/obr.13697",
   "doi:10.1177/19433654261424871",
   "doi:10.1016/j.jsmc.2024.02.012",
@@ -39,6 +40,7 @@ EXPECTED_TOPIC_ITEM_IDS = [
   "doi:10.1093/ajrccm/aamag162.4637",
   "doi:10.1093/ajrccm/aamag162.4737",
   "abstract:chest:2025:tcco2-sensor-performance",
+  "abstract:ats:2025:hypercapnia-evaluation-utah",
   "abstract:ats:2025:tcco2-performance",
   "abstract:chest:2024:hypercapnia-adverse-events",
   "abstract:ats:2024:bicarbonate-hypercapnia"
@@ -383,8 +385,8 @@ topics.each_with_index do |topic, index|
   end
   errors << "work topic #{index + 1} description must be nonempty" unless nonempty_string?(topic["description"])
   members = topic["item_ids"]
-  unless members.is_a?(Array) && members.length == 13 && members.all? { |member| nonempty_string?(member) }
-    errors << "work topic #{index + 1} item_ids must contain exactly 13 explicit IDs"
+  unless members.is_a?(Array) && members.length == EXPECTED_TOPIC_ITEM_IDS.length && members.all? { |member| nonempty_string?(member) }
+    errors << "work topic #{index + 1} item_ids must contain exactly #{EXPECTED_TOPIC_ITEM_IDS.length} explicit IDs"
     members = []
   end
   unless members == EXPECTED_TOPIC_ITEM_IDS

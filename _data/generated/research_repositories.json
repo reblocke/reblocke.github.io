@@ -486,11 +486,11 @@
     "analysis_language": "Python",
     "related_doi": null,
     "related_pmid": null,
-    "data_availability": "Research calculator for predicting simultaneous arterial CO₂ from a transcutaneous reading. It reports a 95% prediction interval and probabilities of PaCO₂ ≥45 and ≥52 mmHg across four settings, using approved aggregate predictions based on patients who undergo arterial blood gas testing in TriNetX. Patient records and exact arterial CO₂ distributions remain private.",
+    "data_availability": "For a transcutaneous reading, the calculator reports a 95% prediction interval for simultaneous arterial CO₂ and the probabilities of PaCO₂ ≥45 and ≥52 mmHg across four settings. The published estimates use aggregate data. Patient records and exact arterial CO₂ distributions remain private.",
     "license_status": "MIT",
     "public_url": "https://github.com/reblocke/tcco2-accuracy",
     "live_url": "https://reblocke.github.io/tcco2-accuracy/",
-    "live_label": "Live tool",
+    "live_label": "Open the research calculator",
     "archived": false,
     "default_branch": "main",
     "latest_release": null

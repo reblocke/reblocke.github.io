@@ -1,6 +1,7 @@
 name: "Brian W. Locke, MD, MSCI"
 given_name: "Brian"
 family_name: "Locke"
+citation_name: "Locke BW"
 credentials:
   - "MD"
   - "MSCI"
@@ -26,27 +27,25 @@ clinical_context:
   - "Schmidt Chest Clinic"
 biography:
   - >-
+    I use linked electronic health records and insurance claims to study how
+    clinicians identify respiratory failure and what care patients receive
+    after hospitalization. My work includes developing case definitions,
+    evaluating prediction models, and designing pragmatic trials.
+  - >-
     I practice in the Shock Trauma ICU and Schmidt Chest Clinic and serve as
     core faculty in the University of Utah Pulmonary and Critical Care
     Fellowship.
   - >-
-    My research examines how respiratory failure is recognized, measured,
-    and managed across health systems, with particular emphasis on hypercapnic
-    respiratory failure and care after hospitalization. I use linked EHR and
-    claims data, computable phenotypes, clinical prediction, causal inference,
-    and pragmatic trials, and develop reproducible analytical tools in Stata,
-    R, and Python.
-  - >-
-    I advise Mountain Biometrics, which is developing an AI platform to map
-    and interpret fragmented organizational data for analytics and automation
-    in healthcare and financial services.
+    I advise Mountain Biometrics, Inc. (MTN). The company is developing
+    software that uses artificial intelligence to connect and interpret data
+    from different systems in healthcare and financial services.
 research_themes:
   - title: "Respiratory failure"
-    description: "Measurement, hypercapnia, and care after hospitalization."
+    description: "How closely do carbon dioxide readings from a skin sensor agree with measurements from an arterial blood sample?"
   - title: "Evidence and prediction"
-    description: "Diagnostic reasoning, clinical prediction, and causal methods."
+    description: "How much does a test result change the probability that a patient has a particular disease?"
   - title: "Research infrastructure"
-    description: "Linked clinical data, reproducible analysis, and pragmatic trials."
+    description: "How can another research team repeat an analysis when the original patient records cannot be shared?"
 email: "brian.locke@hsc.utah.edu"
 profiles:
   orcid: "https://orcid.org/0000-0002-3588-5238"
