@@ -22,7 +22,12 @@ module MetadataRefresh
       %w[pubmed crossref].each do |source|
         last = previous.dig("windows", source, "last_complete_through")
         from = [@today - (DAYS - 1), last ? Date.iso8601(last) - 6 : @today - (DAYS - 1)].max
-        window = {"from" => from.iso8601, "through" => @today.iso8601, "last_complete_through" => last,
+        through = @today
+        prior = previous.dig("windows", source)
+        if prior && prior["from"] && prior["through"] && %w[partial stale failed].include?(previous.dig("sources", source, "state"))
+          from, through = prior.values_at("from", "through").map { |date| Date.iso8601(date) }
+        end
+        window = {"from" => from.iso8601, "through" => through.iso8601, "last_complete_through" => last,
                   "date_basis" => source == "pubmed" ? "Entrez entry date" : "Crossref index date"}
         if last && Date.iso8601(last) < from - 1
           window["unsearched_interval"] = [(Date.iso8601(last) + 1).iso8601, (from - 1).iso8601]
@@ -31,7 +36,7 @@ module MetadataRefresh
         hits = {}
         issues = []
         begin
-          public_send(source, from) do |row|
+          public_send(source, from, through) do |row|
             id = row.fetch("source_id")
             if hits.key?(id)
               issues << {"id" => id, "reason" => "duplicate search identifier", "retained" => cached.key?(id),
@@ -40,7 +45,7 @@ module MetadataRefresh
             end
             hits[id] = row
           end
-          window["last_complete_through"] = @today.iso8601
+          window["last_complete_through"] = through.iso8601
         rescue SourceError, KeyError, TypeError, Nokogiri::XML::SyntaxError => e
           issues << {"id" => "search", "reason" => MetadataRefresh.reason(e), "retained" => !cached.empty?}
         end
@@ -60,11 +65,11 @@ module MetadataRefresh
       output
     end
 
-    def pubmed(from)
+    def pubmed(from, through)
       # Both abbreviated bylines occur in this author's public citations.
       term = %("#{@orcid}"[auid] OR (("Locke B"[au] OR "Locke BW"[au]) AND ("University of Utah"[ad] OR Intermountain[ad])))
       base = {"db" => "pubmed", "retmode" => "json", "term" => term, "datetype" => "edat",
-              "mindate" => from.strftime("%Y/%m/%d"), "maxdate" => @today.strftime("%Y/%m/%d"), "retmax" => PAGE}
+              "mindate" => from.strftime("%Y/%m/%d"), "maxdate" => through.strftime("%Y/%m/%d"), "retmax" => PAGE}
       offset = 0
       total = nil
       loop do
@@ -111,8 +116,9 @@ module MetadataRefresh
       end
     end
 
-    def crossref(from)
-      filter = "orcid:#{@orcid},from-index-date:#{from.iso8601},until-index-date:#{@today.iso8601}"
+    def crossref(from, through)
+      filter = "orcid:#{@orcid},from-index-date:#{from.iso8601},until-index-date:#{through.iso8601}"
+      expected_total = nil
       cursor = "*"
       count = 0
       loop do
@@ -120,6 +126,8 @@ module MetadataRefresh
         data = MetadataRefresh.object(@client.get("https://api.crossref.org/works", params).fetch("message"))
         total = data.fetch("total-results")
         raise SourceError, "invalid Crossref search count" unless total.is_a?(Integer) && total >= 0
+        expected_total ||= total
+        raise SourceError, "Crossref result count changed during pagination" unless total == expected_total
         items = MetadataRefresh.array(data.fetch("items"))
         raise SourceError, "inconsistent Crossref page size" if items.size > PAGE || count + items.size > total
         items.each do |w|
@@ -174,6 +182,7 @@ module MetadataRefresh
     end
 
     def annotate(records)
+      competing = MetadataReconciliation.competing_pubmed_ids(records.select { |row| row["source"] == "pubmed" })
       indexed = Hash.new { |h, k| h[k] = [] }
       records.each do |row|
         %w[doi pmid].each { |k| indexed[[k, row[k]]] << "#{row['source']}:#{row['source_id']}" unless row[k].to_s.empty? }
@@ -191,7 +200,10 @@ module MetadataRefresh
         end
         targets = canonical.uniq.sort
         row["canonical_targets"] = targets
-        row["review_status"] = if row.fetch("observed_dois", []).size > 1 then "conflicting identifiers"
+        row.delete("competing_pmids")
+        pmids = competing[MetadataReconciliation.normalize_doi(row["doi"])]
+        row["competing_pmids"] = pmids if pmids
+        row["review_status"] = if pmids || row.fetch("observed_dois", []).size > 1 then "conflicting identifiers"
                                elsif targets.empty? then "candidate"
                                elsif targets.size > 1 then "conflicting identifiers"
                                else

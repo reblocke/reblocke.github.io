@@ -1,5 +1,52 @@
 # Human-reviewed observations. Match both sides exactly; see the December evidence ledger in maintenance/.
 fields:
+  - work_id: "doi:10.1002/pul2.70231"
+    doi: "10.1002/pul2.70231"
+    source: "ORCID"
+    field: "year"
+    canonical_value: 2026
+    source_value: 2025
+    canonical_pmid: "41472662"
+    source_put_code: 203326186
+    source_pmid: "41472662"
+    disposition: "accept_canonical"
+    rationale: "The article appeared online on December 29, 2025. The citation uses its January 2026 issue year."
+    evidence: "https://pubmed.ncbi.nlm.nih.gov/41472662/"
+    reviewed_on: "2026-12-06"
+  - work_id: "doi:10.1093/sleep/zsad077.0930"
+    doi: "10.1093/sleep/zsad077.0930"
+    source: "ORCID"
+    field: "title"
+    canonical_value: "0930 What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?"
+    source_value: "What explains high self-reports of poor sleep quality in Native Hawaiian/Pacific Islanders?"
+    source_put_code: 141379455
+    source_pmid: null
+    disposition: "accept_canonical"
+    rationale: "The published abstract title starts with the abstract number 0930."
+    evidence: "https://academic.oup.com/sleep/article/46/Supplement_1/A410/7182218"
+    reviewed_on: "2026-12-06"
+  - work_id: "doi:10.2196/preprints.118261"
+    doi: "10.2196/preprints.118261"
+    source: "ORCID"
+    field: "title"
+    canonical_value: "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial"
+    source_value: "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)"
+    source_put_code: 235397971
+    source_pmid: null
+    disposition: "accept_canonical"
+    rationale: "JMIR gives the citation title without the suffix and identifies the work separately as a preprint."
+    evidence: "https://preprints.jmir.org/preprint/118261/"
+    reviewed_on: "2026-12-06"
+  - work_id: "doi:10.2196/preprints.118261"
+    doi: "10.2196/preprints.118261"
+    source: "Crossref"
+    field: "title"
+    canonical_value: "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial"
+    source_value: "AI-Supported Care Engagement for Next-step Delivery – Medicare Advantage (ASCEND-MA): Protocol for an embedded pragmatic patient-level quasi-randomized controlled trial (Preprint)"
+    disposition: "accept_canonical"
+    rationale: "JMIR gives the citation title without the suffix and identifies the work separately as a preprint."
+    evidence: "https://preprints.jmir.org/preprint/118261/"
+    reviewed_on: "2026-12-06"
   - work_id: "doi:10.1016/j.chest.2023.07.3871"
     doi: "10.1016/j.chest.2023.07.3871"
     source: "Crossref"

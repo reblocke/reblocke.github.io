@@ -176,6 +176,107 @@ class MetadataRefreshTest < Minitest::Test
      "indexed" => {"date-time" => "2026-12-01T01:02:03Z"}}
   end
 
+  def harvest_group(group, old, detail = {})
+    client = Stub.new { |url, *_| url.end_with?("/works") ? {"group" => [group]} : detail }
+    snapshot = MetadataRefresh::Snapshot.new([old], "put_code")
+    MetadataRefresh::Harvest.new(client, PERSON, WORK).orcid(snapshot)
+    snapshot
+  end
+
+  def orcid_summary(code)
+    {"put-code" => code, "title" => {"title" => {"value" => "A study"}}, "type" => "journal-article"}
+  end
+
+  def test_missing_orcid_identifiers_preserve_cached_work
+    old = {"put_code" => 10, "doi" => "10.1234/cached", "pmid" => "81"}
+    group = {"work-summary" => [orcid_summary(10)]}
+    snapshot = harvest_group(group, old)
+    assert_equal [old], snapshot.rows
+    refute_equal "complete", snapshot.status["state"]
+    empty = {"external-id" => []}
+    group["external-ids"] = empty
+    assert_equal [old], harvest_group(group, old).rows
+    confirmed = harvest_group(group, old, {"put-code" => 10, "external-ids" => empty})
+    assert_equal "complete", confirmed.status["state"]
+    assert_nil confirmed.rows.first["doi"]
+  end
+
+  def test_orcid_group_order_preserves_existing_representative
+    group = {"work-summary" => [orcid_summary(10), orcid_summary(20)], "external-ids" => {"external-id" => []}}
+    old = {"put_code" => 20}
+    forward = harvest_group(group, old)
+    reverse = harvest_group(group.merge("work-summary" => group["work-summary"].reverse), old)
+    assert_equal [20], forward.rows.map { |row| row["put_code"] }
+    assert_equal reverse.rows, forward.rows
+    assert_equal "complete", forward.status["state"]
+  end
+
+  def test_two_pmids_sharing_a_doi_require_review
+    work = {"repositories" => [], "items" => [WORK["items"].first.reject { |k| k == "pmid" }]}
+    rows = %w[81 82].map { |id| {"pmid" => id, "doi" => "10.1234/article"} }
+    report = MetadataReconciliation.build(work: work, orcid_records: [], crossref_records: [], pubmed_records: rows)
+    assert_equal %w[81 82], report.fetch("identifier_conflicts").map { |r| r.fetch("record").fetch("pmid") }
+    previous = {"records" => rows.map { |r| r.merge("source" => "pubmed", "source_id" => r["pmid"]) }}
+    client = Stub.new { |url, *_| url.include?("esearch") ? {"esearchresult" => {"count" => "0", "idlist" => []}} : {"message" => {"total-results" => 0, "items" => []}} }
+    records = MetadataRefresh::Discovery.new(client, PERSON, work, DAY).run(previous)["records"]
+    assert_equal ["conflicting identifiers"], records.map { |r| r["review_status"] }.uniq
+    assert records.all? { |r| r["competing_pmids"] == %w[81 82] }
+  end
+
+  def test_verified_github_repository_rename
+    renamed = {"id" => 45, "full_name" => "reblocke/new", "private" => false, "owner" => {"login" => "reblocke"}, "html_url" => "https://github.com/reblocke/new"}
+    %w[verified different unavailable].each do |scenario|
+      client = HTTPStub.new([["200", nil, [renamed].to_json], ["404", nil, "{}"],
+        ["301", nil, "", {"Location" => "https://api.github.com/repositories/45"}],
+        [scenario == "unavailable" ? "404" : "200", nil, renamed.merge("id" => scenario == "different" ? 46 : 45).to_json]])
+      snapshot = MetadataRefresh::Snapshot.new([{"full_name" => "reblocke/old"}], "full_name")
+      MetadataRefresh::Harvest.new(client, PERSON, WORK).github(snapshot)
+      if scenario == "verified"
+        assert_equal ["reblocke/new"], snapshot.rows.map { |row| row["full_name"] }
+        assert_equal "complete", snapshot.status["state"]
+      else
+        assert_equal ["reblocke/new", "reblocke/old"], snapshot.rows.map { |row| row["full_name"] }
+        assert_equal "partial", snapshot.status["state"]
+      end
+    end
+  end
+
+  def test_crossref_count_drift_keeps_checkpoint
+    [1, 3].each do |changed_total|
+      client = Stub.new do |url, params, *_|
+        if url.include?("esearch")
+          {"esearchresult" => {"count" => "0", "idlist" => []}}
+        else
+          first = params["cursor"] == "*"
+          {"message" => {"total-results" => first ? 2 : changed_total, "next-cursor" => "next",
+                         "items" => first ? [crossref_row("10.1234/a")] : []}}
+        end
+      end
+      previous = {"windows" => {"crossref" => {"last_complete_through" => "2026-11-28"}}}
+      report = MetadataRefresh::Discovery.new(client, PERSON, WORK, DAY).run(previous)
+      assert_equal "2026-11-28", report.dig("windows", "crossref", "last_complete_through")
+      assert_match(/count changed/, report.dig("sources", "crossref", "issues").first["reason"])
+    end
+  end
+
+  def test_retry_uses_the_incomplete_window_even_on_a_later_day
+    filters = []
+    client = Stub.new do |url, params, *_|
+      if url.include?("esearch")
+        {"esearchresult" => {"count" => "0", "idlist" => []}}
+      else
+        filters << params.fetch("filter")
+        first = params["cursor"] == "*"
+        {"message" => {"total-results" => first ? 2 : 1, "next-cursor" => "next",
+                       "items" => first ? [crossref_row("10.1234/a")] : []}}
+      end
+    end
+    incomplete = MetadataRefresh::Discovery.new(client, PERSON, WORK, DAY).run({})
+    MetadataRefresh::Discovery.new(client, PERSON, WORK, DAY + 1).run(incomplete)
+    assert_nil incomplete.dig("windows", "crossref", "last_complete_through")
+    assert_equal filters.first(2), filters.last(2)
+  end
+
   def test_searches_are_bounded_incremental_review_only_and_preserve_versions
     offsets = []
     cursors = []

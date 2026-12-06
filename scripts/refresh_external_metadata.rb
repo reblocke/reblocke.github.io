@@ -80,6 +80,23 @@ module MetadataRefresh
           response = transmit(uri, request)
           return response.body if response.is_a?(Net::HTTPSuccess)
           status = response.code.to_i
+          if status == 301 && uri.host == "api.github.com" && uri.path.match?(%r{\A/repos/[^/]+/[^/]+\z})
+            location = response["Location"].to_s
+            if location.match?(%r{\Ahttps://api\.github\.com/repositories/[1-9]\d*\z})
+              destination = URI(location)
+              redirected = Net::HTTP::Get.new(destination, request.to_hash.transform_values(&:first))
+              begin
+                body = perform(destination, redirected)
+              rescue SourceError
+                raise SourceError, "could not verify redirected repository"
+              end
+              details = MetadataRefresh.object(parse(body))
+              unless details["id"].is_a?(Integer) && details["id"].to_s == destination.path.split("/").last
+                raise SourceError, "redirected repository ID mismatch"
+              end
+              return body
+            end
+          end
           error = SourceError.new("HTTP #{status}", status)
           limited = status == 429 || (status == 403 && (response["X-RateLimit-Remaining"] == "0" || response["Retry-After"]))
           raise error unless limited || status.between?(500, 599)
@@ -248,7 +265,7 @@ module MetadataRefresh
               release = snapshot.old.dig(id, "latest_release")
             end
           end
-          snapshot.add({"full_name" => id, "description" => repo["description"], "html_url" => repo.fetch("html_url"),
+          snapshot.add({"repository_id" => repo.fetch("id"), "full_name" => id, "description" => repo["description"], "html_url" => repo.fetch("html_url"),
             "visibility" => "public", "archived" => repo["archived"], "fork" => repo["fork"],
             "topics" => Array(repo["topics"]).sort, "primary_language" => repo["language"],
             "default_branch" => repo["default_branch"], "latest_release" => release, "created_at" => repo["created_at"],
@@ -256,7 +273,15 @@ module MetadataRefresh
         end
         break if payload.size < 100
       end
-      confirm_absences(snapshot, headers) { |name| "https://api.github.com/repos/#{name}" }
+      confirmed_rename = lambda do |old_name, details|
+        new_name = details["full_name"]
+        repo_id = details["id"]
+        cached_id = snapshot.old.fetch(old_name)["repository_id"]
+        details["private"] == false && details.dig("owner", "login") == "reblocke" &&
+          new_name != old_name && repo_id.is_a?(Integer) && repo_id.positive? &&
+          (cached_id.nil? || cached_id == repo_id) && snapshot.fresh.dig(new_name, "repository_id") == repo_id
+      end
+      confirm_absences(snapshot, headers, confirmed_rename: confirmed_rename) { |name| "https://api.github.com/repos/#{name}" }
     end
 
     def orcid(snapshot)
@@ -265,22 +290,36 @@ module MetadataRefresh
       data = @client.get("https://pub.orcid.org/v3.0/#{id}/works", {}, headers)
       MetadataRefresh.array(data.fetch("group")).each do |group|
         MetadataRefresh.object(group)
-        entry = MetadataRefresh.array(group.fetch("work-summary")).first
-        raise SourceError, "empty ORCID work group" unless entry.is_a?(Hash)
-        identifiers = Array(group.dig("external-ids", "external-id")).group_by { |i| MetadataRefresh.object(i).fetch("external-id-type") }
-        ids = {}
-        %w[doi pmid].each do |kind|
-          values = Array(identifiers[kind]).reject { |i| %w[part-of version-of funded-by].include?(i["external-id-relationship"]) }.map do |i|
-            kind == "doi" ? MetadataReconciliation.normalize_doi(i["external-id-value"]) : MetadataReconciliation.normalize_pmid(i["external-id-value"])
-          end.reject(&:empty?).uniq
-          if values.size > 1
-            snapshot.issue(entry.fetch("put-code"), "conflicting #{kind} identifiers")
-            snapshot.issues.last["observed_identifiers"] = values.sort
-            break
-          end
-          ids[kind] = values.first
+        summaries = MetadataRefresh.array(group.fetch("work-summary"))
+        codes = summaries.map { |s| MetadataRefresh.object(s)["put-code"] }
+        if codes.empty? || codes.uniq != codes || codes.any? { |code| !code.is_a?(Integer) || !code.positive? }
+          raise SourceError, "invalid ORCID work group"
         end
-        next unless ids.key?("pmid")
+        code = (codes & snapshot.old.keys).min || codes.min
+        entry = summaries.find { |s| s["put-code"] == code }
+        begin
+          observed = orcid_identifiers(group)
+          conflict = observed.find { |_kind, values| values.size > 1 }
+          if conflict
+            snapshot.issue(code, "conflicting #{conflict.first} identifiers")
+            snapshot.issues.last["observed_identifiers"] = conflict.last
+            next
+          end
+          ids = observed.transform_values(&:first)
+          missing = ids.keys.select { |key| snapshot.old.dig(code, key) && !ids[key] }
+          unless missing.empty?
+            codes.each do |member|
+              detail = MetadataRefresh.object(@client.get("https://pub.orcid.org/v3.0/#{id}/work/#{member}", {}, headers))
+              verified = orcid_identifiers(detail)
+              unless detail["put-code"] == member && missing.all? { |key| verified[key].empty? }
+                raise SourceError, "ORCID identifier removal unconfirmed"
+              end
+            end
+          end
+        rescue SourceError, KeyError, TypeError => error
+          snapshot.issue(code, MetadataRefresh.reason(error))
+          next
+        end
         snapshot.add({"put_code" => MetadataRefresh.required(entry["put-code"]), "title" => MetadataRefresh.required(entry.dig("title","title","value")),
           "type" => entry.fetch("type"), "year" => entry.dig("publication-date","year","value")&.to_i,
           "doi" => ids["doi"], "pmid" => ids["pmid"], "url" => entry.dig("url","value"),
@@ -289,13 +328,30 @@ module MetadataRefresh
       confirm_absences(snapshot, headers) { |code| "https://pub.orcid.org/v3.0/#{id}/work/#{code}" }
     end
 
-    def confirm_absences(snapshot, headers)
+    def orcid_identifiers(work)
+      container = MetadataRefresh.object(work.fetch("external-ids"))
+      external = MetadataRefresh.array(container.fetch("external-id"))
+      values = {"doi" => [], "pmid" => []}
+      external.each do |entry|
+        kind = MetadataRefresh.object(entry).fetch("external-id-type")
+        next unless values.key?(kind)
+        next if %w[part-of version-of funded-by].include?(entry["external-id-relationship"])
+        value = MetadataRefresh.required(entry.fetch("external-id-value"))
+        normalized = MetadataReconciliation.identifier({kind => value}, kind)
+        raise SourceError, "empty ORCID identifier" if normalized.empty?
+        values[kind] << normalized
+      end
+      values.transform_values { |identifiers| identifiers.uniq.sort }
+    end
+
+    def confirm_absences(snapshot, headers, confirmed_rename: nil)
       missing = snapshot.missing_ids
       return if missing.empty?
       raise SourceError, "listing omitted all previously known records" if snapshot.fresh.empty?
       missing.each do |id|
         begin
           details = MetadataRefresh.object(@client.get(yield(id), {}, headers))
+          next if confirmed_rename && confirmed_rename.call(id, details)
           snapshot.issue(id, "listed previously; individual record still exists") unless details["private"] == true
         rescue SourceError => e
           # An individual 404/410 confirms the record is no longer publicly available.
@@ -429,7 +485,10 @@ end
 require_relative "publication_discovery"
 if $PROGRAM_NAME == __FILE__
   options = {}
-  OptionParser.new { |p| p.on("--discover", "Search recent PubMed index entries and Crossref deposits for review") { options[:discover] = true } }.parse!
+  OptionParser.new do |p|
+    p.on("--discover", "Search recent PubMed index entries and Crossref deposits for review") { options[:discover] = true }
+    p.on("--through DATE", "UTC end date for discovery (YYYY-MM-DD)") { |date| options[:today] = Date.iso8601(date) }
+  end.parse!
   abort "Unexpected argument(s)" unless ARGV.empty?
   MetadataRefresh.run(**options)
 end

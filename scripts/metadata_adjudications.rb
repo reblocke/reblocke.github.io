@@ -38,7 +38,7 @@ module MetadataReconciliation
         return
       end
       (data.keys - %w[fields orcid]).each { |key| issue("file", key, "invalid", "unknown section") }
-      read_rows(data, "fields") { |row| [row["source"], row["work_id"], row["field"]] }
+      read_rows(data, "fields") { |row| [row["source"], row["work_id"], row["field"], row["source_put_code"]] }
       read_rows(data, "orcid") { |row| row["put_code"].to_s }
     end
 
@@ -46,8 +46,8 @@ module MetadataReconciliation
       @mapped_codes.include?(code.to_s)
     end
 
-    def field(source, work, name)
-      @fields[[source, work["id"], name]]
+    def field(source, work, name, put_code = nil)
+      @fields[[source, work["id"], name, put_code]]
     end
 
     def use(row)
@@ -94,14 +94,19 @@ module MetadataReconciliation
       required = kind == "fields" ? FIELD_KEYS : ORCID_KEYS
       optional = kind == "fields" ? %w[canonical_pmid] : []
       required = required + ["source_pmid"] if kind == "fields" && row["source"] == "PubMed"
+      required += %w[source_put_code source_pmid] if kind == "fields" && row["source"] == "ORCID"
       return "missing or unknown keys" unless (required - row.keys).empty? && (row.keys - required - optional).empty?
       return "missing rationale or evidence" unless %w[rationale evidence].all? { |k| row[k].is_a?(String) && !row[k].strip.empty? }
       return "invalid review date" unless Date.iso8601(row["reviewed_on"].to_s).to_s == row["reviewed_on"].to_s
       if kind == "fields"
-        return "unsupported source or field" unless {"Crossref" => %w[title authors venue year], "PubMed" => %w[title venue year]}.fetch(row["source"], []).include?(row["field"])
+        return "unsupported source or field" unless {"Crossref" => %w[title authors venue year], "PubMed" => %w[title venue year], "ORCID" => %w[title year]}.fetch(row["source"], []).include?(row["field"])
         return "unknown disposition" unless row["disposition"] == "accept_canonical"
         return "invalid work identifier or DOI" unless text?(row["work_id"]) && valid_doi?(row["doi"])
         return "invalid source PMID" if row["source"] == "PubMed" && !/\A[1-9]\d*\z/.match?(row["source_pmid"].to_s)
+        if row["source"] == "ORCID"
+          return "invalid ORCID put code" unless row["source_put_code"].is_a?(Integer) && row["source_put_code"].positive?
+          return "invalid ORCID PMID" unless row["source_pmid"].nil? || /\A[1-9]\d*\z/.match?(row["source_pmid"].to_s)
+        end
         return "invalid canonical PMID" if row["canonical_pmid"] && !/\A[1-9]\d*\z/.match?(row["canonical_pmid"].to_s)
         return "invalid observed values" unless [row["canonical_value"], row["source_value"]].all? { |v| text?(v) || v.is_a?(Integer) || (row["field"] == "year" && v.is_a?(Hash) && !v.empty?) }
       else
@@ -134,13 +139,16 @@ module MetadataReconciliation
           MetadataReconciliation.normalize_pmid(target.first["pmid"]) != row["canonical_pmid"].to_s
         return issue("fields", row, "stale", "canonical target, identifier or value changed")
       end
-      records = @sources.fetch(source).select { |r| MetadataReconciliation.normalize_doi(r["doi"]) == doi }
+      records = @sources.fetch(source).select do |r|
+        source == "ORCID" ? r["put_code"] == row["source_put_code"] : MetadataReconciliation.normalize_doi(r["doi"]) == doi
+      end
       if records.empty?
         return issue("fields", row, "unused", "source record unavailable")
       end
-      observed = MetadataReconciliation.bibliographic_fields(source, records.first)[field]
+      observed = source == "ORCID" ? records.first[field] : MetadataReconciliation.bibliographic_fields(source, records.first)[field]
       if records.size != 1 || observed != row["source_value"] ||
-          (source == "PubMed" && MetadataReconciliation.normalize_pmid(records.first["pmid"]) != row["source_pmid"].to_s)
+          MetadataReconciliation.normalize_doi(records.first["doi"]) != doi ||
+          (%w[PubMed ORCID].include?(source) && MetadataReconciliation.normalize_pmid(records.first["pmid"]) != row["source_pmid"].to_s)
         return issue("fields", row, "stale", "source record duplicated or observed value changed")
       end
       @fields[key] = row
