@@ -259,6 +259,24 @@ class MetadataRefreshTest < Minitest::Test
     end
   end
 
+  def test_retry_uses_the_incomplete_window_even_on_a_later_day
+    filters = []
+    client = Stub.new do |url, params, *_|
+      if url.include?("esearch")
+        {"esearchresult" => {"count" => "0", "idlist" => []}}
+      else
+        filters << params.fetch("filter")
+        first = params["cursor"] == "*"
+        {"message" => {"total-results" => first ? 2 : 1, "next-cursor" => "next",
+                       "items" => first ? [crossref_row("10.1234/a")] : []}}
+      end
+    end
+    incomplete = MetadataRefresh::Discovery.new(client, PERSON, WORK, DAY).run({})
+    MetadataRefresh::Discovery.new(client, PERSON, WORK, DAY + 1).run(incomplete)
+    assert_nil incomplete.dig("windows", "crossref", "last_complete_through")
+    assert_equal filters.first(2), filters.last(2)
+  end
+
   def test_searches_are_bounded_incremental_review_only_and_preserve_versions
     offsets = []
     cursors = []

@@ -12,6 +12,7 @@ on:
         default: false
 
 permissions:
+  actions: read
   contents: write
   pull-requests: write
 
@@ -70,7 +71,12 @@ jobs:
         run: |
           set -euo pipefail
           args=()
-          if [[ "$DISCOVER" == "true" ]]; then args+=(--discover); fi
+          if [[ "$DISCOVER" == "true" ]]; then
+            # Re-running a partial hosted attempt must cover the same dates even
+            # when its retained review head predates the first discovery inbox.
+            through="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq '.created_at[:10]')"
+            args+=(--discover --through "$through")
+          fi
           bundle exec ruby scripts/refresh_external_metadata.rb "${args[@]}"
           bundle exec ruby scripts/generate_indexes.rb --write
           bin/check
@@ -122,6 +128,9 @@ jobs:
             if [[ -f _data/external/discovery.generated.json ]]; then
               echo
               jq -r '"Discovery inbox (source records): \([.records[] | select(.review_status == "candidate")] | length) candidates, \([.records[] | select(.review_status == "conflicting identifiers")] | length) conflicting identifiers, \([.records[] | select(.review_status == "represented identifier")] | length) represented."' _data/external/discovery.generated.json
+              jq -r '. as $inbox | .windows | to_entries[] |
+                .key as $s | .value as $w | [$inbox.records[] | select(.source == $s)] as $rows |
+                "- \($s) (\($w.date_basis)), \($w.from) through \($w.through): \($inbox.sources[$s].window_hits) window hits. Saved checkpoint: \($w.last_complete_through // "none"). Inbox: \([$rows[] | select(.review_status == "candidate")] | length) candidates, \([$rows[] | select(.review_status == "conflicting identifiers")] | length) conflicting identifiers, \([$rows[] | select(.review_status == "represented identifier")] | length) represented."' _data/external/discovery.generated.json
             fi
             echo
             jq -r 'if .discovery_requested then "Independent searches ran in this refresh." else "Independent searches were disabled for this run." end' "$summary"

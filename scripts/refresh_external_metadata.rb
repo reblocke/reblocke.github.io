@@ -485,7 +485,10 @@ end
 require_relative "publication_discovery"
 if $PROGRAM_NAME == __FILE__
   options = {}
-  OptionParser.new { |p| p.on("--discover", "Search recent PubMed index entries and Crossref deposits for review") { options[:discover] = true } }.parse!
+  OptionParser.new do |p|
+    p.on("--discover", "Search recent PubMed index entries and Crossref deposits for review") { options[:discover] = true }
+    p.on("--through DATE", "UTC end date for discovery (YYYY-MM-DD)") { |date| options[:today] = Date.iso8601(date) }
+  end.parse!
   abort "Unexpected argument(s)" unless ARGV.empty?
   MetadataRefresh.run(**options)
 end
