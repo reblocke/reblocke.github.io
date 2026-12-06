@@ -1,11 +1,23 @@
 [
   {
+    "pmid": "37706444",
+    "pmcid": "PMC10841113",
+    "doi": "10.1177/0272989x231192521",
+    "title": "The Verity of a Unifying Diagnosis.",
+    "venue": "Medical decision making : an international journal of the Society for Medical Decision Making",
+    "pubdate": "2023 Oct-Nov",
+    "epubdate": "2023 Sep 14",
+    "venue_abbreviation": "Med Decis Making"
+  },
+  {
     "pmid": "37987861",
     "pmcid": "PMC10869204",
     "doi": "10.1007/s00408-023-00657-z",
     "title": "Predictors of Initial CPAP Prescription and Subsequent Course with CPAP in Patients with Central Sleep Apneas at a Single Center.",
     "venue": "Lung",
-    "pubdate": "2023 Dec"
+    "pubdate": "2023 Dec",
+    "epubdate": "2023 Nov 21",
+    "venue_abbreviation": "Lung"
   },
   {
     "pmid": "38342767",
@@ -13,7 +25,19 @@
     "doi": "10.1111/obr.13697",
     "title": "The association of weight loss from anti-obesity medications or bariatric surgery and apnea-hypopnea index in obstructive sleep apnea.",
     "venue": "Obesity reviews : an official journal of the International Association for the Study of Obesity",
-    "pubdate": "2024 Apr"
+    "pubdate": "2024 Apr",
+    "epubdate": "2024 Feb 11",
+    "venue_abbreviation": "Obes Rev"
+  },
+  {
+    "pmid": "39864505",
+    "pmcid": "PMC12264341",
+    "doi": "10.1016/j.chest.2025.01.016",
+    "title": "Use of High-Dose Hydroxocobalamin for Septic Shock.",
+    "venue": "Chest",
+    "pubdate": "2025 Jul",
+    "epubdate": "2025 Jan 24",
+    "venue_abbreviation": "Chest"
   },
   {
     "pmid": "40094162",
@@ -21,7 +45,19 @@
     "doi": "10.5664/jcsm.11674",
     "title": "Seeing the random forest for the Zzz's: machine learning's new role in sleep science.",
     "venue": "Journal of clinical sleep medicine : JCSM : official publication of the American Academy of Sleep Medicine",
-    "pubdate": "2025 May 1"
+    "pubdate": "2025 May 1",
+    "epubdate": "",
+    "venue_abbreviation": "J Clin Sleep Med"
+  },
+  {
+    "pmid": "40885535",
+    "pmcid": "PMC12739763",
+    "doi": "10.1016/j.chest.2025.08.002",
+    "title": "The Consistency of Hypercapnic Respiratory Failure Case Definitions in Electronic Health Record Data.",
+    "venue": "Chest",
+    "pubdate": "2026 Jan",
+    "epubdate": "2025 Aug 28",
+    "venue_abbreviation": "Chest"
   },
   {
     "pmid": "41276591",
@@ -29,7 +65,9 @@
     "doi": "10.1038/s41598-025-29069-0",
     "title": "Entropy removal of clinical features.",
     "venue": "Scientific reports",
-    "pubdate": "2025 Nov 23"
+    "pubdate": "2025 Nov 23",
+    "epubdate": "2025 Nov 23",
+    "venue_abbreviation": "Sci Rep"
   },
   {
     "pmid": "41472662",
@@ -37,7 +75,9 @@
     "doi": "10.1002/pul2.70231",
     "title": "Splenectomy Increases CTEPH Risk and Modifies Clinical Features of Acute Pulmonary Embolism.",
     "venue": "Pulmonary circulation",
-    "pubdate": "2026 Jan"
+    "pubdate": "2026 Jan",
+    "epubdate": "2025 Dec 29",
+    "venue_abbreviation": "Pulm Circ"
   },
   {
     "pmid": "41778637",
@@ -45,7 +85,9 @@
     "doi": "10.1177/19433654261424871",
     "title": "Surgical and N95 Masks in Chronic Hypercapnic Respiratory Failure: What Physiology Can and Cannot Tell Us.",
     "venue": "Respiratory care",
-    "pubdate": "2026 Apr"
+    "pubdate": "2026 Apr",
+    "epubdate": "2026 Mar 4",
+    "venue_abbreviation": "Respir Care"
   },
   {
     "pmid": "41823210",
@@ -53,7 +95,9 @@
     "doi": "10.1177/19433654261428406",
     "title": "Post-Acute Ventilator Weaning and Discharge Outcomes in Individuals With Cervical Spinal Cord Injury.",
     "venue": "Respiratory care",
-    "pubdate": "2026 Apr"
+    "pubdate": "2026 Apr",
+    "epubdate": "2026 Mar 13",
+    "venue_abbreviation": "Respir Care"
   },
   {
     "pmid": "42078409",
@@ -61,7 +105,9 @@
     "doi": "10.64898/2026.04.19.26351213",
     "title": "Decision Curve Analysis for Evaluating Machine Learning Models for Next-Day Transfer Out of ICU.",
     "venue": "medRxiv : the preprint server for health sciences",
-    "pubdate": "2026 Apr 21"
+    "pubdate": "2026 Apr 21",
+    "epubdate": "2026 Apr 21",
+    "venue_abbreviation": "medRxiv"
   },
   {
     "pmid": "42109263",
@@ -69,6 +115,18 @@
     "doi": "10.1177/19433654261450544",
     "title": "Letter: Author Response to Letter to the Editor from Luo et al.",
     "venue": "Respiratory care",
-    "pubdate": "2026 Aug"
+    "pubdate": "2026 Aug",
+    "epubdate": "2026 May 11",
+    "venue_abbreviation": "Respir Care"
+  },
+  {
+    "pmid": "42436230",
+    "pmcid": null,
+    "doi": "10.1038/s41598-026-61766-2",
+    "title": "Large language models generate diagnostic likelihood ratios with low mean bias but wide dispersion.",
+    "venue": "Scientific reports",
+    "pubdate": "2026 Jul 11",
+    "epubdate": "2026 Jul 11",
+    "venue_abbreviation": "Sci Rep"
   }
 ]

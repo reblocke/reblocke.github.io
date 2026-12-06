@@ -1,5 +1,6 @@
 [
   {
+    "repository_id": 943524857,
     "full_name": "reblocke/abg-vbg-project",
     "description": "Project with Anila Mehta on significance of ABG vs VBG",
     "html_url": "https://github.com/reblocke/abg-vbg-project",
@@ -14,6 +15,7 @@
     "updated_at": "2026-08-04T18:53:51Z"
   },
   {
+    "repository_id": 658442798,
     "full_name": "reblocke/AOM-and-Bari-Surg-for-OSA-SRMA",
     "description": "Supporting code and data extraction tables for the systematic review, meta-analysis, and meta-regression accompanying the article **“The association of weight loss from anti-obesity medications or bariatric surgery and apnea–hypopnea index in obstructive sleep apnea”** (Obesity Reviews, 2024; 25(4):e13697).",
     "html_url": "https://github.com/reblocke/AOM-and-Bari-Surg-for-OSA-SRMA",
@@ -25,9 +27,10 @@
     "default_branch": "main",
     "latest_release": "stata-baseline-v1",
     "created_at": "2023-06-25T18:52:20Z",
-    "updated_at": "2026-06-23T22:28:19Z"
+    "updated_at": "2026-09-25T02:11:40Z"
   },
   {
+    "repository_id": 1298222913,
     "full_name": "reblocke/ards-nlp",
     "description": null,
     "html_url": "https://github.com/reblocke/ards-nlp",
@@ -39,9 +42,10 @@
     "default_branch": "main",
     "latest_release": "v0.3.0",
     "created_at": "2026-07-12T11:28:46Z",
-    "updated_at": "2026-07-12T11:46:00Z"
+    "updated_at": "2026-09-29T19:22:02Z"
   },
   {
+    "repository_id": 213108024,
     "full_name": "reblocke/Bari-CPAP",
     "description": "Legacy Python analysis for bariatric surgery, CPAP use, and bicarbonate change in suspected OHS",
     "html_url": "https://github.com/reblocke/Bari-CPAP",
@@ -63,9 +67,10 @@
     "default_branch": "master",
     "latest_release": "legacy-ats2022-aggregate-outputs-2026-06-04",
     "created_at": "2019-10-06T04:21:08Z",
-    "updated_at": "2026-06-05T00:49:37Z"
+    "updated_at": "2026-09-05T22:25:06Z"
   },
   {
+    "repository_id": 1143658606,
     "full_name": "reblocke/clinical_talks",
     "description": "A book of clinical talks",
     "html_url": "https://github.com/reblocke/clinical_talks",
@@ -77,9 +82,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2026-01-27T21:10:29Z",
-    "updated_at": "2026-06-05T14:05:27Z"
+    "updated_at": "2026-09-05T22:26:19Z"
   },
   {
+    "repository_id": 880628226,
     "full_name": "reblocke/code-seminar-analysis",
     "description": "Materials and Analysis of Rising PGY-2: Codes & Rapid Responses (2024)",
     "html_url": "https://github.com/reblocke/code-seminar-analysis",
@@ -91,9 +97,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2024-10-30T03:48:24Z",
-    "updated_at": "2026-06-05T14:05:33Z"
+    "updated_at": "2026-09-05T22:24:57Z"
   },
   {
+    "repository_id": 1259980699,
     "full_name": "reblocke/code-status-exploration",
     "description": "Survey analysis and ATS 2026 poster repository for resident code-status exploration vs verification discussions",
     "html_url": "https://github.com/reblocke/code-status-exploration",
@@ -116,9 +123,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2026-06-05T03:37:29Z",
-    "updated_at": "2026-06-20T23:43:25Z"
+    "updated_at": "2026-09-05T22:25:00Z"
   },
   {
+    "repository_id": 1316848483,
     "full_name": "reblocke/compatibility-curve",
     "description": "Static client-side app for reconstructing Wald compatibility curves from reported 95% confidence intervals",
     "html_url": "https://github.com/reblocke/compatibility-curve",
@@ -133,6 +141,7 @@
     "updated_at": "2026-08-01T16:57:10Z"
   },
   {
+    "repository_id": 1189989721,
     "full_name": "reblocke/conf_curve_likelihood",
     "description": "Integrated Wald inference workbench for compatibility, normalized relative likelihood, and design calibration",
     "html_url": "https://github.com/reblocke/conf_curve_likelihood",
@@ -144,9 +153,10 @@
     "default_branch": "main",
     "latest_release": "v0.2.7",
     "created_at": "2026-03-23T21:34:54Z",
-    "updated_at": "2026-08-01T17:05:11Z"
+    "updated_at": "2026-09-05T22:33:37Z"
   },
   {
+    "repository_id": 324448147,
     "full_name": "reblocke/CPAPOutcomes",
     "description": "Data analysis for \"Electronic Health Record-Derived Outcomes in Obstructive Sleep Apnea Managed With Positive Airway Pressure Adherence Tracking Systems\"",
     "html_url": "https://github.com/reblocke/CPAPOutcomes",
@@ -167,9 +177,10 @@
     "default_branch": "master",
     "latest_release": null,
     "created_at": "2020-12-25T23:21:35Z",
-    "updated_at": "2026-06-05T00:46:22Z"
+    "updated_at": "2026-09-05T22:25:10Z"
   },
   {
+    "repository_id": 1317048394,
     "full_name": "reblocke/critical-effect-size",
     "description": "Exact one-parameter Wald critical-effect and detectability applet",
     "html_url": "https://github.com/reblocke/critical-effect-size",
@@ -184,6 +195,7 @@
     "updated_at": "2026-08-01T16:59:23Z"
   },
   {
+    "repository_id": 216261264,
     "full_name": "reblocke/CSA",
     "description": "Legacy Python workflow for an ATS 2020 central sleep apnea descriptive analysis",
     "html_url": "https://github.com/reblocke/CSA",
@@ -208,6 +220,7 @@
     "updated_at": "2026-06-20T23:45:40Z"
   },
   {
+    "repository_id": 665307300,
     "full_name": "reblocke/CSA-CPAP-Prescribing",
     "description": "Supporting code for the manuscript “Predictors of Initial CPAP Prescription and Subsequent Course with CPAP in Patients with Central Sleep Apneas at a Single Center” (Lung, 2023-11-21).",
     "html_url": "https://github.com/reblocke/CSA-CPAP-Prescribing",
@@ -228,9 +241,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2023-07-11T23:23:48Z",
-    "updated_at": "2026-06-05T00:46:11Z"
+    "updated_at": "2026-09-05T22:25:15Z"
   },
   {
+    "repository_id": 703320455,
     "full_name": "reblocke/CTPA-Dose-Response",
     "description": "Unpublished CTPA dose-response analysis of pulmonary artery size and mortality risk",
     "html_url": "https://github.com/reblocke/CTPA-Dose-Response",
@@ -256,6 +270,7 @@
     "updated_at": "2026-06-20T23:46:49Z"
   },
   {
+    "repository_id": 899742846,
     "full_name": "reblocke/dx_chat_entropy",
     "description": "Clinical reasoning likelihood-ratio workflows for LLM diagnostic-reasoning evaluation",
     "html_url": "https://github.com/reblocke/dx_chat_entropy",
@@ -277,9 +292,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2024-12-06T23:08:45Z",
-    "updated_at": "2026-06-05T00:54:43Z"
+    "updated_at": "2026-08-18T15:08:43Z"
   },
   {
+    "repository_id": 793252015,
     "full_name": "reblocke/fellow_stats",
     "description": "Workshop on to get Pulm Fellows Started on Stats",
     "html_url": "https://github.com/reblocke/fellow_stats",
@@ -291,9 +307,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2024-04-28T20:43:38Z",
-    "updated_at": "2026-06-05T14:14:52Z"
+    "updated_at": "2026-09-05T22:25:05Z"
   },
   {
+    "repository_id": 1151658872,
     "full_name": "reblocke/forensic_metascience",
     "description": "Repository for forensic science replications",
     "html_url": "https://github.com/reblocke/forensic_metascience",
@@ -305,9 +322,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2026-02-06T18:33:08Z",
-    "updated_at": "2026-06-05T16:37:50Z"
+    "updated_at": "2026-10-18T00:46:12Z"
   },
   {
+    "repository_id": 725790647,
     "full_name": "reblocke/git-workshop-whoami",
     "description": null,
     "html_url": "https://github.com/reblocke/git-workshop-whoami",
@@ -322,6 +340,7 @@
     "updated_at": "2023-11-30T22:03:31Z"
   },
   {
+    "repository_id": 725777799,
     "full_name": "reblocke/hickams-dictum",
     "description": "Code and data to reproduce the main analyses and figures in “Hickam’s Dictum: An Analysis of Multiple Diagnoses” (Journal of General Internal Medicine, published October 28, 2024; DOI: 10.1007/s11606-024-09120-y).",
     "html_url": "https://github.com/reblocke/hickams-dictum",
@@ -341,9 +360,10 @@
     "default_branch": "master",
     "latest_release": null,
     "created_at": "2023-11-30T21:17:42Z",
-    "updated_at": "2026-06-05T00:53:54Z"
+    "updated_at": "2026-09-05T22:25:08Z"
   },
   {
+    "repository_id": 835472004,
     "full_name": "reblocke/Hypercap-Case-Definitions",
     "description": "Code and reproducibility materials for the CHEST article ‘The Consistency of Hypercapnic Respiratory Failure Case Definitions in Electronic Health Record Data.’",
     "html_url": "https://github.com/reblocke/Hypercap-Case-Definitions",
@@ -365,9 +385,10 @@
     "default_branch": "main",
     "latest_release": "v2.0.0",
     "created_at": "2024-07-29T23:06:43Z",
-    "updated_at": "2026-07-27T23:05:34Z"
+    "updated_at": "2026-09-05T22:25:24Z"
   },
   {
+    "repository_id": 1073849765,
     "full_name": "reblocke/Hypercap-CC-NLP",
     "description": "Quarto/Python code for a MIMIC-IV hypercapnia chief complaint NLP study",
     "html_url": "https://github.com/reblocke/Hypercap-CC-NLP",
@@ -389,9 +410,10 @@
     "default_branch": "main",
     "latest_release": "v0.1.1",
     "created_at": "2025-10-10T18:04:05Z",
-    "updated_at": "2026-06-23T14:53:45Z"
+    "updated_at": "2026-09-29T20:40:02Z"
   },
   {
+    "repository_id": 865062075,
     "full_name": "reblocke/Hypercap-Trial-Adverse-Events",
     "description": "Code and public poster materials for a CHEST 2024 abstract on hypercapnic respiratory failure adverse-event reporting in clinical trials",
     "html_url": "https://github.com/reblocke/Hypercap-Trial-Adverse-Events",
@@ -417,6 +439,7 @@
     "updated_at": "2026-06-05T00:47:47Z"
   },
   {
+    "repository_id": 998145500,
     "full_name": "reblocke/intro_clin_research",
     "description": "Guide for Students, Residents, Fellows doing clinical research",
     "html_url": "https://github.com/reblocke/intro_clin_research",
@@ -424,13 +447,14 @@
     "archived": false,
     "fork": false,
     "topics": [],
-    "primary_language": "CSS",
+    "primary_language": "R",
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2025-06-08T00:43:06Z",
-    "updated_at": "2026-06-05T14:14:42Z"
+    "updated_at": "2026-09-05T22:25:12Z"
   },
   {
+    "repository_id": 925498631,
     "full_name": "reblocke/llm_estimate_lrs",
     "description": "Code and frozen research artifacts for “Large language models generate diagnostic likelihood ratios with low mean bias but wide dispersion” (Scientific Reports, 2026).",
     "html_url": "https://github.com/reblocke/llm_estimate_lrs",
@@ -452,9 +476,10 @@
     "default_branch": "main",
     "latest_release": "v1.1.0",
     "created_at": "2025-02-01T02:26:43Z",
-    "updated_at": "2026-08-04T19:03:10Z"
+    "updated_at": "2026-08-21T03:38:09Z"
   },
   {
+    "repository_id": 534835459,
     "full_name": "reblocke/NHPI-OSA-Burden",
     "description": "Stata code for “Severity, comorbidities, and adherence to therapy in Native Hawaiians/Pacific Islanders with obstructive sleep apnea” (Journal of Clinical Sleep Medicine, 2023).",
     "html_url": "https://github.com/reblocke/NHPI-OSA-Burden",
@@ -475,9 +500,10 @@
     "default_branch": "master",
     "latest_release": null,
     "created_at": "2022-09-09T23:25:49Z",
-    "updated_at": "2026-06-05T00:46:35Z"
+    "updated_at": "2026-09-05T22:25:33Z"
   },
   {
+    "repository_id": 922331993,
     "full_name": "reblocke/notebooks_dx_reasoning",
     "description": "Repo for Binder Notebooks on Diagnostic Reasoning in Medicine",
     "html_url": "https://github.com/reblocke/notebooks_dx_reasoning",
@@ -489,9 +515,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2025-01-25T23:04:47Z",
-    "updated_at": "2026-05-31T22:19:07Z"
+    "updated_at": "2026-11-02T04:49:10Z"
   },
   {
+    "repository_id": 793126314,
     "full_name": "reblocke/NRH-SCI-Vent",
     "description": "Code to reproduce the analyses and figures for ventilator-weaning outcomes in adults with cervical spinal cord injury (CSCI) during inpatient rehabilitation at the University of Utah Craig H. Neilsen Rehabilitation Hospital.",
     "html_url": "https://github.com/reblocke/NRH-SCI-Vent",
@@ -511,9 +538,40 @@
     "default_branch": "main",
     "latest_release": "v0.3.0",
     "created_at": "2024-04-28T13:58:48Z",
-    "updated_at": "2026-07-27T23:11:45Z"
+    "updated_at": "2026-09-05T22:25:37Z"
   },
   {
+    "repository_id": 1123513387,
+    "full_name": "reblocke/obes-pop-attrib-fract-hypercap",
+    "description": "Descriptive analysis of BMI and documented hypercapnia in a selected emergency/inpatient cohort, with aggregate reports, figures, and a synthetic reproducibility workflow.",
+    "html_url": "https://github.com/reblocke/obes-pop-attrib-fract-hypercap",
+    "visibility": "public",
+    "archived": false,
+    "fork": false,
+    "topics": [],
+    "primary_language": "HTML",
+    "default_branch": "main",
+    "latest_release": null,
+    "created_at": "2025-12-27T03:20:00Z",
+    "updated_at": "2026-10-26T16:33:02Z"
+  },
+  {
+    "repository_id": 1377379655,
+    "full_name": "reblocke/pap_rad_hmv",
+    "description": "Working materials for a PCCM fellows’ talk on PAP, respiratory assist devices, and home mechanical ventilation.",
+    "html_url": "https://github.com/reblocke/pap_rad_hmv",
+    "visibility": "public",
+    "archived": false,
+    "fork": false,
+    "topics": [],
+    "primary_language": "Python",
+    "default_branch": "main",
+    "latest_release": null,
+    "created_at": "2026-09-19T16:28:04Z",
+    "updated_at": "2026-09-21T00:18:01Z"
+  },
+  {
+    "repository_id": 1316926907,
     "full_name": "reblocke/precision-guardrail-planner",
     "description": "Static client-side precision and information guardrail planner for one-parameter Wald models",
     "html_url": "https://github.com/reblocke/precision-guardrail-planner",
@@ -528,13 +586,27 @@
     "updated_at": "2026-08-01T16:57:12Z"
   },
   {
+    "repository_id": 220832158,
     "full_name": "reblocke/reblocke.github.io",
-    "description": "Github Pages template for academic personal websites, forked from mmistakes/minimal-mistakes",
+    "description": "Academic website of Brian W. Locke, MD, MSCI—pulmonary and critical care physician-scientist studying respiratory failure, clinical data, prediction, and pragmatic trials.",
     "html_url": "https://github.com/reblocke/reblocke.github.io",
     "visibility": "public",
     "archived": false,
     "fork": false,
-    "topics": [],
+    "topics": [
+      "academic-website",
+      "causal-inference",
+      "clinical-informatics",
+      "clinical-research",
+      "critical-care",
+      "github-pages",
+      "hypercapnia",
+      "physician-scientist",
+      "pragmatic-trials",
+      "pulmonary-medicine",
+      "reproducible-research",
+      "respiratory-failure"
+    ],
     "primary_language": "HTML",
     "default_branch": "master",
     "latest_release": null,
@@ -542,6 +614,7 @@
     "updated_at": null
   },
   {
+    "repository_id": 1316840704,
     "full_name": "reblocke/scientific-applet-template",
     "description": "Reusable client-side Python scaffold for focused scientific applets",
     "html_url": "https://github.com/reblocke/scientific-applet-template",
@@ -553,9 +626,25 @@
     "default_branch": "main",
     "latest_release": "v0.1.3",
     "created_at": "2026-07-30T04:48:51Z",
-    "updated_at": "2026-08-01T16:59:34Z"
+    "updated_at": "2026-10-11T05:53:57Z"
   },
   {
+    "repository_id": 1378847543,
+    "full_name": "reblocke/single_vent_sim",
+    "description": "Parallel Circulation Oxygen Explorer: shared Python/browser scientific simulator, beginning with a verified T01 setup.",
+    "html_url": "https://github.com/reblocke/single_vent_sim",
+    "visibility": "public",
+    "archived": false,
+    "fork": false,
+    "topics": [],
+    "primary_language": "Python",
+    "default_branch": "main",
+    "latest_release": null,
+    "created_at": "2026-09-20T23:01:22Z",
+    "updated_at": "2026-09-22T16:07:00Z"
+  },
+  {
+    "repository_id": 1143792450,
     "full_name": "reblocke/sodium_change",
     "description": "Program to evaluate how likely it is that two sodium values represent a real change",
     "html_url": "https://github.com/reblocke/sodium_change",
@@ -567,9 +656,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2026-01-28T01:28:52Z",
-    "updated_at": "2026-06-05T14:06:35Z"
+    "updated_at": "2026-08-18T15:01:19Z"
   },
   {
+    "repository_id": 1130699659,
     "full_name": "reblocke/sofa_resp_sim",
     "description": "Simulation to explore SOFA resp score generation from EHR data; at elevation",
     "html_url": "https://github.com/reblocke/sofa_resp_sim",
@@ -581,9 +671,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2026-01-08T22:05:57Z",
-    "updated_at": "2026-07-10T12:52:04Z"
+    "updated_at": "2026-09-29T19:28:41Z"
   },
   {
+    "repository_id": 822718326,
     "full_name": "reblocke/Splenectomy-PE",
     "description": "Analysis code for Pulmonary Circulation splenectomy, CTEPH, and pulmonary embolism study",
     "html_url": "https://github.com/reblocke/Splenectomy-PE",
@@ -605,9 +696,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2024-07-01T17:14:53Z",
-    "updated_at": "2026-06-05T00:47:23Z"
+    "updated_at": "2026-09-05T22:25:45Z"
   },
   {
+    "repository_id": 1188919743,
     "full_name": "reblocke/stata-codex-skills",
     "description": "Builds local Codex skills for Stata from structured YAML and local help sources.",
     "html_url": "https://github.com/reblocke/stata-codex-skills",
@@ -619,9 +711,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2026-03-22T18:59:10Z",
-    "updated_at": "2026-08-04T19:06:49Z"
+    "updated_at": "2026-09-25T04:05:30Z"
   },
   {
+    "repository_id": 343142896,
     "full_name": "reblocke/StateVetsHome",
     "description": "Legacy Python analysis for COVID-19 goals-of-care decisions in a state veterans home cohort",
     "html_url": "https://github.com/reblocke/StateVetsHome",
@@ -643,9 +736,10 @@
     "default_branch": "master",
     "latest_release": "legacy-covid-goc-outputs-2026-06-04",
     "created_at": "2021-02-28T15:45:06Z",
-    "updated_at": "2026-06-05T00:50:20Z"
+    "updated_at": "2026-09-05T22:25:49Z"
   },
   {
+    "repository_id": 924177659,
     "full_name": "reblocke/statistics_sandbox",
     "description": "For test projects",
     "html_url": "https://github.com/reblocke/statistics_sandbox",
@@ -660,6 +754,7 @@
     "updated_at": "2026-04-08T17:52:38Z"
   },
   {
+    "repository_id": 1215160029,
     "full_name": "reblocke/stewart-light",
     "description": "Visualization for Stewart-Light approach",
     "html_url": "https://github.com/reblocke/stewart-light",
@@ -674,8 +769,9 @@
     "updated_at": "2026-08-02T16:19:28Z"
   },
   {
+    "repository_id": 932459878,
     "full_name": "reblocke/tcco2-accuracy",
-    "description": "Research software and browser app for TcCO2-to-PaCO2 accuracy and inference simulation",
+    "description": "Research calculator and analysis for predicting simultaneous arterial CO₂ from transcutaneous readings, with approved TriNetX-based summaries across four settings.",
     "html_url": "https://github.com/reblocke/tcco2-accuracy",
     "visibility": "public",
     "archived": false,
@@ -697,9 +793,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2025-02-14T00:15:39Z",
-    "updated_at": "2026-06-05T00:53:24Z"
+    "updated_at": "2026-11-23T19:08:55Z"
   },
   {
+    "repository_id": 796418559,
     "full_name": "reblocke/tele_crit_care",
     "description": "Analysis of Tele-Critical Care Transfers during COVID",
     "html_url": "https://github.com/reblocke/tele_crit_care",
@@ -711,9 +808,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2024-05-05T21:44:03Z",
-    "updated_at": "2026-06-05T14:14:34Z"
+    "updated_at": "2026-09-25T04:27:31Z"
   },
   {
+    "repository_id": 785769864,
     "full_name": "reblocke/trinetx-preprocessing",
     "description": "Python Code to Process TriNetX db to Tabular Format",
     "html_url": "https://github.com/reblocke/trinetx-preprocessing",
@@ -725,9 +823,10 @@
     "default_branch": "main",
     "latest_release": "v0.2.0",
     "created_at": "2024-04-12T15:29:15Z",
-    "updated_at": "2026-08-04T19:14:30Z"
+    "updated_at": "2026-10-17T14:38:24Z"
   },
   {
+    "repository_id": 425329610,
     "full_name": "reblocke/TriNetXHypercapnia",
     "description": "Code for analyzing TriNetX cohort with hypercapnia",
     "html_url": "https://github.com/reblocke/TriNetXHypercapnia",
@@ -742,6 +841,7 @@
     "updated_at": "2026-06-05T14:14:16Z"
   },
   {
+    "repository_id": 1316923982,
     "full_name": "reblocke/type-s-m-calibrator",
     "description": "Static client-side Type S and Type M design calibrator for one-parameter Wald models",
     "html_url": "https://github.com/reblocke/type-s-m-calibrator",
@@ -756,6 +856,7 @@
     "updated_at": "2026-08-01T16:59:25Z"
   },
   {
+    "repository_id": 977279851,
     "full_name": "reblocke/U-of-U-IM-Codes-and-Rapid-Responses",
     "description": "Course website and open educational materials for University of Utah IM Code Blue and Rapid Response leadership training",
     "html_url": "https://github.com/reblocke/U-of-U-IM-Codes-and-Rapid-Responses",
@@ -777,9 +878,10 @@
     "default_branch": "main",
     "latest_release": "v2025.06",
     "created_at": "2025-05-03T20:41:12Z",
-    "updated_at": "2026-06-05T02:16:08Z"
+    "updated_at": "2026-09-05T22:25:57Z"
   },
   {
+    "repository_id": 1320761053,
     "full_name": "reblocke/VBG_interpreter",
     "description": "Set-valued, evidence-bounded VBG acid–base explorer for research and education",
     "html_url": "https://github.com/reblocke/VBG_interpreter",
@@ -796,9 +898,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2026-08-02T21:20:55Z",
-    "updated_at": "2026-08-02T21:35:04Z"
+    "updated_at": "2026-10-13T17:46:38Z"
   },
   {
+    "repository_id": 792925313,
     "full_name": "reblocke/vr_icu",
     "description": "Code & materials for Immersive Virtual Reality Use in Medical Intensive Care: Mixed Methods Feasibility Study",
     "html_url": "https://github.com/reblocke/vr_icu",
@@ -819,9 +922,10 @@
     "default_branch": "main",
     "latest_release": null,
     "created_at": "2024-04-27T23:59:49Z",
-    "updated_at": "2026-06-05T00:45:38Z"
+    "updated_at": "2026-09-05T22:25:38Z"
   },
   {
+    "repository_id": 1316747805,
     "full_name": "reblocke/wald-inference-core",
     "description": "Pure-Python Wald reconstruction, compatibility, relative-support, Type S/M, and precision utilities",
     "html_url": "https://github.com/reblocke/wald-inference-core",
@@ -836,6 +940,7 @@
     "updated_at": "2026-08-01T16:56:40Z"
   },
   {
+    "repository_id": 1317061711,
     "full_name": "reblocke/wald-inference-tools",
     "description": "Question-based catalog for the Wald inference applet portfolio",
     "html_url": "https://github.com/reblocke/wald-inference-tools",
@@ -850,6 +955,7 @@
     "updated_at": "2026-08-01T17:10:26Z"
   },
   {
+    "repository_id": 1316889363,
     "full_name": "reblocke/wald-likelihood-support",
     "description": "Static client-side app for normalized Wald relative-likelihood support from published estimates and 95% confidence intervals.",
     "html_url": "https://github.com/reblocke/wald-likelihood-support",
