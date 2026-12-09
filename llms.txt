@@ -42,6 +42,7 @@
 - Uncomfortable Truths About Data, Justice, and Idiopathic Pulmonary Fibrosis in the Veterans Health Administration (2023): https://doi.org/10.1016/j.chest.2023.03.037
 - Creating a COVID-19 Action Plan for GME Programs (2020): https://doi.org/10.4300/jgme-d-20-00206.1
 - Enhancing Medical Student Quality Improvement Education through Immersion (2017): https://doi.org/10.1111/medu.13313
+- Effect of positive end-expiratory pressure during venovenous ECMO for ARDS: an international registry analysis (2026): https://doi.org/10.1016/j.chest.2026.07.1574
 - Impact of a severe crystalloid fluid shortage on sepsis resuscitation practices and outcomes (2026): https://link.springer.com/content/pdf/10.1186/s40635-026-00962-w.pdf#page=101
 - Mountain Medical Kits: Epidemiology-Based Recommendations and Analysis of Medical Supplies Carried by Mountain Climbers in Colorado (2017): https://doi.org/10.1093/jtm/taw088
 - Differences in the diagnosis of hypercapnic respiratory failure by race and ethnicity in the United States (2026): https://doi.org/10.1183/13993003.congress-2026.pa5421

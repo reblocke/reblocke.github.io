@@ -623,6 +623,24 @@
       "order": 110
     },
     {
+      "id": "doi:10.1016/j.chest.2026.07.1574",
+      "type": "abstract",
+      "title": "Effect of positive end-expiratory pressure during venovenous ECMO for ARDS: an international registry analysis",
+      "authors": "Anderson-Bell D, Aberegg S, Locke BW, Tonna J",
+      "venue": "CHEST Annual Meeting 2026",
+      "year": 2026,
+      "location": "Phoenix, AZ",
+      "doi": "10.1016/j.chest.2026.07.1574",
+      "status": "Published in CHEST 170(4 Suppl):A1830",
+      "section": "respiratory-failure",
+      "selected": {
+        "homepage": false,
+        "work": true,
+        "cv": true
+      },
+      "order": 118
+    },
+    {
       "id": "conference:esicm-lives-2026:000224",
       "type": "abstract",
       "title": "Impact of a severe crystalloid fluid shortage on sepsis resuscitation practices and outcomes",
@@ -1476,8 +1494,8 @@
       "license": "Apache-2.0",
       "selected_work": true,
       "order": 270,
-      "summary": "Use simulated cases to see how a test result changes the probabilities of several competing diagnoses.",
-      "data_availability": "Synthetic teaching examples and animation source only; no patient data. Final narrated movies are not public."
+      "summary": "Use simulated cases to see how test results change diagnostic probabilities. The public animation source also covers baseline covariate adjustment in randomized trials.",
+      "data_availability": "Public materials include synthetic examples and animation source for diagnostic reasoning and baseline covariate adjustment in randomized trials. No patient data are included. Rendered films are retained locally."
     },
     {
       "id": "repo:reblocke/U-of-U-IM-Codes-and-Rapid-Responses",
