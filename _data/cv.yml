@@ -128,6 +128,13 @@ research_support:
         clinical investigation.
 
 teaching:
+  - id: "teaching-podcast-lwim-episode-67"
+    title: "HI-PEITHO and PRONTO trials, episode 67"
+    organization: "Last Week in Medicine"
+    dates: "April 6, 2026"
+    kind: "Podcast guest"
+    url: "https://www.buzzsprout.com/705819/episodes/18973094-catheter-directed-fibrinolysis-for-acute-pe-hi-peitho-news2-plus-procalcitonin-reduces-mortality-pronto"
+    link_label: "Listen to episode"
   - id: "teaching-obesity-respiratory-failure"
     title: "Obesity-related respiratory failure"
     organization: "Utah American College of Physicians"
