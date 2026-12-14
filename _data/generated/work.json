@@ -1426,8 +1426,8 @@
       "order": 220,
       "live_url": "https://reblocke.github.io/tcco2-accuracy/",
       "live_label": "Open the research calculator",
-      "usage_note": "This calculator estimates arterial CO₂ at the time of a transcutaneous reading. It combines published comparisons of paired measurements with arterial CO₂ values from TriNetX patients who underwent arterial blood gas testing. The predictions still need validation in an independent cohort with paired measurements.",
-      "data_availability": "For a transcutaneous reading, the calculator reports a 95% prediction interval for simultaneous arterial CO₂ and the probabilities of PaCO₂ ≥45 and ≥52 mmHg across four settings. The published estimates use aggregate data. Patient records and exact arterial CO₂ distributions remain private."
+      "usage_note": "This calculator estimates arterial CO₂ at the time of a transcutaneous reading. It combines published comparisons of paired measurements with arterial CO₂ values from TriNetX patients who underwent arterial blood gas testing. The predictions still need validation in an independent cohort with paired measurements. The companion compares seven modeled strategies for classifying hypercapnia with or without a confirmatory arterial blood gas. It reports strategy results overall and separately for three settings.",
+      "data_availability": "For a transcutaneous reading, the calculator reports a 95% prediction interval for simultaneous arterial CO₂ and the probabilities of PaCO₂ ≥45 and ≥52 mmHg. The companion compares seven modeled strategies for classifying hypercapnia with or without a confirmatory arterial blood gas. It reports prediction and strategy results overall and separately for three settings. The published estimates use aggregate data. Patient records and exact arterial CO₂ distributions remain private."
     },
     {
       "id": "repo:reblocke/Hypercap-Trial-Adverse-Events",
@@ -1801,7 +1801,7 @@
       "repository": "reblocke/forensic_metascience",
       "title": "Forensic Meta-Science",
       "section": "software-and-repositories",
-      "artifact_type": "Research toolkit for forensic checks and source-traceable medical-study review.",
+      "artifact_type": "Research toolkit for screening numerical data, assessing published claims, and tracing manuscript results to the analysis runs that produced them.",
       "analysis_language": "R, Python, and Quarto",
       "license": "MIT",
       "selected_work": false,

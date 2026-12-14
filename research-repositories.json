@@ -210,7 +210,7 @@
   {
     "repository": "reblocke/forensic_metascience",
     "title": "Forensic Meta-Science",
-    "artifact_type": "Research toolkit for forensic checks and source-traceable medical-study review.",
+    "artifact_type": "Research toolkit for screening numerical data, assessing published claims, and tracing manuscript results to the analysis runs that produced them.",
     "analysis_language": "R, Python, and Quarto",
     "related_doi": null,
     "related_pmid": null,
@@ -486,7 +486,7 @@
     "analysis_language": "Python",
     "related_doi": null,
     "related_pmid": null,
-    "data_availability": "For a transcutaneous reading, the calculator reports a 95% prediction interval for simultaneous arterial CO₂ and the probabilities of PaCO₂ ≥45 and ≥52 mmHg across four settings. The published estimates use aggregate data. Patient records and exact arterial CO₂ distributions remain private.",
+    "data_availability": "For a transcutaneous reading, the calculator reports a 95% prediction interval for simultaneous arterial CO₂ and the probabilities of PaCO₂ ≥45 and ≥52 mmHg. The companion compares seven modeled strategies for classifying hypercapnia with or without a confirmatory arterial blood gas. It reports prediction and strategy results overall and separately for three settings. The published estimates use aggregate data. Patient records and exact arterial CO₂ distributions remain private.",
     "license_status": "MIT",
     "public_url": "https://github.com/reblocke/tcco2-accuracy",
     "live_url": "https://reblocke.github.io/tcco2-accuracy/",
