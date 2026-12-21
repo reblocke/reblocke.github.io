@@ -701,6 +701,18 @@ items:
     related_ids: ["repo:reblocke/tcco2-accuracy"]
     selected: {homepage: false, work: true, cv: true}
     order: 170
+  - id: "conference:aihealth:2024:p-11"
+    type: "abstract"
+    title: "AI-Enhanced Emergency Severity Index for Comprehensive ED Triage"
+    authors: "Christenson M, Koirala P, Locke B, Pettine W"
+    venue: "International Annual Conference on AI in Health"
+    year: 2024
+    url: "https://ai-health-2024.com/wp-content/uploads/sites/140/2024/11/aiHealth2024-Abstract-book-1.pdf#page=16"
+    source_label: "Read the conference abstract (PDF, p. 16)"
+    status: "Published poster abstract P-11 (November 11–12, 2024, Basel, Switzerland)"
+    section: "evidence-and-prediction"
+    selected: {homepage: false, work: true, cv: true}
+    order: 175
   - id: "abstract:chest:2024:hypercapnia-adverse-events"
     type: "abstract"
     title: "Hypercapnic respiratory failure is infrequently reported as an adverse event in clinical trials"

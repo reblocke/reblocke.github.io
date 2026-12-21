@@ -57,6 +57,7 @@
 - Central Versus Peripheral Location of Pulmonary Embolism in Asplenic Patients: Implications for Chronic Thromboembolic Pulmonary Hypertension (CTEPH) Development (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a6391
 - Enhancing Intern Leadership of Inpatient Emergencies: Evaluating the Impact of a Seminar Addressing Team Dynamics (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a5624
 - In Silico Estimation of the Performance of Transcutaneous CO₂ Sensors for Detecting Hypercapnia in Newly Admitted Inpatients (2025): https://doi.org/10.1164/ajrccm.2025.211.abstracts.a2683
+- AI-Enhanced Emergency Severity Index for Comprehensive ED Triage (2024): https://ai-health-2024.com/wp-content/uploads/sites/140/2024/11/aiHealth2024-Abstract-book-1.pdf#page=16
 - Hypercapnic respiratory failure is infrequently reported as an adverse event in clinical trials (2024): https://doi.org/10.1016/j.chest.2024.06.3377
 - A low research-burden study to assess feasibility and interest in immersive virtual reality in the intensive care unit (2024): https://doi.org/10.1016/j.chest.2024.06.149
 - Determinants of the Performance of Serum Bicarbonate for Identification of Hypercapnia from Health Record Data (2024): https://doi.org/10.1164/ajrccm-conference.2024.209.1_meetingabstracts.a4916
