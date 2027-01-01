@@ -8,22 +8,22 @@
     },
     "crossref": {
       "state": "complete",
-      "record_count": 13,
-      "window_hits": 13,
+      "record_count": 14,
+      "window_hits": 5,
       "issues": []
     }
   },
   "windows": {
     "pubmed": {
-      "from": "2026-09-08",
-      "through": "2026-12-06",
-      "last_complete_through": "2026-12-06",
+      "from": "2026-11-30",
+      "through": "2027-01-01",
+      "last_complete_through": "2027-01-01",
       "date_basis": "Entrez entry date"
     },
     "crossref": {
-      "from": "2026-09-08",
-      "through": "2026-12-06",
-      "last_complete_through": "2026-12-06",
+      "from": "2026-11-30",
+      "through": "2027-01-01",
+      "last_complete_through": "2027-01-01",
       "date_basis": "Crossref index date"
     }
   },
@@ -144,6 +144,36 @@
     },
     {
       "source": "crossref",
+      "source_id": "10.1111/medu.13313",
+      "doi": "10.1111/medu.13313",
+      "pmid": null,
+      "title": "Enhancing medical student quality improvement education through immersion",
+      "types": [
+        "journal-article"
+      ],
+      "publication_date": [
+        2017,
+        4,
+        10
+      ],
+      "index_date": "2026-12-20T19:00:09Z",
+      "authors_reviewed": [
+        {
+          "family": "Locke",
+          "given": "Brian",
+          "orcid": "https://orcid.org/0000-0002-3588-5238",
+          "matching_organizations": []
+        }
+      ],
+      "match_rationale": "named author has the public ORCID",
+      "canonical_targets": [
+        "doi:10.1111/medu.13313"
+      ],
+      "review_status": "represented identifier",
+      "related_source_ids": []
+    },
+    {
+      "source": "crossref",
       "source_id": "10.1111/obr.13697",
       "doi": "10.1111/obr.13697",
       "pmid": null,
@@ -156,7 +186,7 @@
         2,
         11
       ],
-      "index_date": "2026-09-22T22:50:14Z",
+      "index_date": "2026-12-16T00:05:08Z",
       "authors_reviewed": [
         {
           "family": "Locke",
@@ -188,7 +218,7 @@
         8,
         9
       ],
-      "index_date": "2026-11-25T19:06:17Z",
+      "index_date": "2026-12-07T15:20:21Z",
       "authors_reviewed": [
         {
           "family": "Locke",
@@ -249,7 +279,7 @@
         4,
         30
       ],
-      "index_date": "2026-12-04T17:49:12Z",
+      "index_date": "2026-12-21T12:05:42Z",
       "authors_reviewed": [
         {
           "family": "Locke",

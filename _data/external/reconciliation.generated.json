@@ -293,7 +293,20 @@
   ],
   "orcid_metadata_differences": [],
   "missing_canonical_fields": [],
-  "source_conflicts": [],
+  "source_conflicts": [
+    {
+      "id": "doi:10.1016/j.chest.2026.07.1574",
+      "doi": "10.1016/j.chest.2026.07.1574",
+      "source": "Crossref",
+      "fields": [
+        {
+          "field": "venue",
+          "source": "CHEST",
+          "canonical": "CHEST Annual Meeting 2026"
+        }
+      ]
+    }
+  ],
   "acknowledged_differences": [
     {
       "source": "ORCID",
